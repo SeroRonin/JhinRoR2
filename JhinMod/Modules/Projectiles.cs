@@ -16,7 +16,7 @@ namespace JhinMod.Modules
         internal static void RegisterProjectiles()
         {
             CreateBomb();
-            CreateRocket();
+            CreateJhinUltProjectile();
 
             AddProjectile(bombPrefab);
             AddProjectile(ultMissilePrefab);
@@ -29,23 +29,32 @@ namespace JhinMod.Modules
 
 
         //CREDIT BASE: ROCKET SURVIVOR
-        private static void CreateRocket()
+        private static void CreateJhinUltProjectile()
         {
             //REPLACE, using default assets
             GameObject rocketPrefab = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Toolbot/ToolbotGrenadeLauncherProjectile.prefab").WaitForCompletion().InstantiateClone("JhinUltProjectile", true);//"RoR2/Base/Drones/PaladinRocket.prefab"
 
+            ProjectileDamage pd = rocketPrefab.GetComponent<ProjectileDamage>();
+            pd.damageType = DamageTypeCombo.GenericSpecial;
+            pd.damageType.AddModdedDamageType(Modules.Buffs.JhinMarkDamage);
+            Log.Error(pd.damageType);
+            Log.Error(pd.damageType.HasAnyModdedDamageType());
             ProjectileSimple ps = rocketPrefab.GetComponent<ProjectileSimple>();
             ps.desiredForwardSpeed = 150f;
             ps.lifetime = 20f;
 
-            //ProjectileImpactExplosion pie = rocketPrefab.GetComponent<ProjectileImpactExplosion>();
+            /*
+             *  Old Code used to work around weird explosion damage code
+             *  Replaced with IL code, to be purged later
             ProjectileImpactExplosion[] impactEvents = rocketPrefab.GetComponentsInChildren<ProjectileImpactExplosion>();
             for (int i = 0; i < impactEvents.Length; i++)
             {
                 UnityEngine.Object.Destroy(impactEvents[i]);
             }
-            CustomProjectileImpactExplosion custompie = rocketPrefab.AddComponent<CustomProjectileImpactExplosion>();
-            InitializeImpactExplosion(custompie);
+            CustomProjectileImpactExplosion impactExplosionComponent = rocketPrefab.AddComponent<CustomProjectileImpactExplosion>(); 
+            */
+            ProjectileImpactExplosion impactExplosionComponent = rocketPrefab.GetComponent<ProjectileImpactExplosion>();
+            InitializeImpactExplosion(impactExplosionComponent);
 
             //REPLACE, using default assets
             GameObject explosionEffect = Addressables.LoadAssetAsync<GameObject>("RoR2/Base/Common/VFX/OmniExplosionVFXQuick.prefab").WaitForCompletion().InstantiateClone("JhinUltExplosionVFX", false);
@@ -54,16 +63,16 @@ namespace JhinMod.Modules
             Modules.Content.AddEffectDef(new EffectDef(explosionEffect));
             //EntityStates.RocketSurvivorSkills.Primary.FireRocket.explosionEffectPrefab = explosionEffect;
 
-            custompie.blastDamageCoefficient = 1f; 
-            custompie.destroyOnEnemy = true;
-            custompie.destroyOnWorld = true;
-            custompie.lifetime = 12f;
-            custompie.impactEffect = explosionEffect;
-            custompie.timerAfterImpact = false;
-            custompie.lifetimeAfterImpact = 0f;
-            custompie.blastAttackerFiltering = AttackerFiltering.NeverHitSelf;
-            custompie.falloffModel = BlastAttack.FalloffModel.Linear;
-            custompie.blastRadius = 4f;
+            impactExplosionComponent.blastDamageCoefficient = 1f; 
+            impactExplosionComponent.destroyOnEnemy = true;
+            impactExplosionComponent.destroyOnWorld = true;
+            impactExplosionComponent.lifetime = 12f;
+            impactExplosionComponent.impactEffect = explosionEffect;
+            impactExplosionComponent.timerAfterImpact = false;
+            impactExplosionComponent.lifetimeAfterImpact = 0f;
+            impactExplosionComponent.blastAttackerFiltering = AttackerFiltering.NeverHitSelf;
+            impactExplosionComponent.falloffModel = BlastAttack.FalloffModel.None;
+            impactExplosionComponent.blastRadius = 10f;
 
             //Remove built-in sounds
             AkEvent[] akEvents = rocketPrefab.GetComponentsInChildren<AkEvent>();
@@ -87,12 +96,6 @@ namespace JhinMod.Modules
             bjc.horizontalMultiplier = 1.5f;
             bjc.aoe = 8f;
             bjc.requireAirborne = true;
-            */
-
-            /*
-            DamageAPI.ModdedDamageTypeHolderComponent mdc = rocketPrefab.AddComponent<DamageAPI.ModdedDamageTypeHolderComponent>();
-            mdc.Add(DamageTypes.ScaleForceToMass);
-            mdc.Add(DamageTypes.SweetSpotModifier);
             */
 
             ultMissilePrefab = rocketPrefab;

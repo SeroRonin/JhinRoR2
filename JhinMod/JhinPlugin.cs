@@ -13,10 +13,9 @@ using UnityEngine;
 using UnityEngine.Networking;
 using JhinMod.Content.Components;
 using JhinMod.Modules;
-using EntityStates;
-using EmotesAPI;
-using HG;
-
+using Mono.Cecil.Cil;
+using MonoMod.Cil;
+using System.Security.Cryptography;
 
 [module: UnverifiableCode]
 [assembly: SecurityPermission(SecurityAction.RequestMinimum, SkipVerification = true)]
@@ -104,6 +103,8 @@ namespace JhinMod
             On.RoR2.UI.HUD.Awake += HUD_Awake;
             RoR2.UI.HUD.onHudTargetChangedGlobal += HUD_onHudTargetChangedGlobal;
 
+            JhinPatch_ProjectileExplosion_DetonateServer();
+
             //Hooks of Heresy
             On.EntityStates.Mage.Weapon.BaseChargeBombState.OnEnter += SlicingMaelstrom_Charge_OnEnter;
             On.EntityStates.Mage.Weapon.BaseChargeBombState.OnExit += SlicingMaelstrom_Charge_OnExit;
@@ -122,7 +123,11 @@ namespace JhinMod
             }
 
             //MP testings, disable when not testing on local machine
-            //On.RoR2.Networking.NetworkManagerSystemSteam.OnClientConnect += (s, u, t) => { };
+            if ( Modules.Config.devLocalMultiplayerTesting.Value )
+            {
+                Modules.Config.devLMTWasEnabled = true;
+                On.RoR2.Networking.NetworkManagerSystemSteam.OnClientConnect += (s, u, t) => { };
+            }
         }
 
         private void UnHooks()
@@ -150,6 +155,11 @@ namespace JhinMod
             if ( CustomEmotesActive )
             {
                 Content.CustomEmotesAPISupport.UnhookCustomEmoteAPI();
+            }
+
+            if ( Modules.Config.devLMTWasEnabled )
+            {
+                On.RoR2.Networking.NetworkManagerSystemSteam.OnClientConnect -= (s, u, t) => { };
             }
         }
 
@@ -315,6 +325,113 @@ namespace JhinMod
             var movespeedBonus = movespeed * (0.1f + (percentMove * percentAtkSpd)); //Add a flat +10% movement speed, in case we don't have any attackspeed
 
             return movespeedBonus;
+        }
+
+        public static void JhinPatch_ProjectileExplosion_DetonateServer()
+        {
+            IL.RoR2.Projectile.ProjectileExplosion.DetonateServer += (il) =>
+            {
+                ILCursor c = new ILCursor(il);
+
+                /*
+                int blastAttackLocalIndex = 1;
+                if ( !c.TryGotoNext(
+                        x => x.MatchNewobj<BlastAttack>(),
+                        x => x.MatchStloc(out blastAttackLocalIndex) // Default is one, but this may change if other mods inject code
+                    ))
+                {
+                    Log.Warning(il.Method.Name + " ILCursor didn't find blastAttack assignment! Relying on default value");
+                }
+                */
+
+                if (c.TryGotoNext(
+                        x => x.MatchLdloc( 1 ),
+                        x => x.MatchCallOrCallvirt<BlastAttack>("Fire"),
+                        x => x.MatchStloc( out _ )
+                    ))
+                {
+                    /*
+                     * Adds
+                     * if (this.damageType.HasModdedDamagetype(JhinMod.Modules.Buffs.JhinMarkDamage) )
+                     * {
+                     *      blastAttack.modifyOutgoingBlastInfoCallback = JhinUltDamageModify;
+                     * }
+                     */
+
+                    /*
+                     *  Action version
+                     */
+
+                    // Load local var 1: blastAttack
+                    c.EmitDelegate<Action>(DelegateMethod_PrintTest);
+                    c.Emit(OpCodes.Ldloc_1);
+                    // Pass to delegate action to check if we need to add the callback before firing this explosion
+                    c.EmitDelegate<Action<BlastAttack>>(DelegateAction_JhinUltDamageModify);
+                    
+
+                    /*
+                     *  Function version
+                     * 
+                    c.Emit(OpCodes.Ldloc, blastAttackLocalIndex);
+                    // Pass to delegate action to check if we need to add the callback before firing this explosion
+                    c.EmitDelegate<Func<BlastAttack, bool>>(DelegateFunc_JhinUltDamageModify);
+                    c.Emit(OpCodes.Pop);
+                    */
+
+                    Log.Info(il.ToString());
+                }
+
+                else
+                {
+                    Log.Error(il.Method.Name + " IL Hook failed!");
+                }
+
+            };
+        }
+
+        public static void DelegateMethod_PrintTest()
+        {
+            Log.Info("IL Hook works!");
+        }
+
+        public static void DelegateAction_JhinUltDamageModify(BlastAttack blastAttack)
+        {
+            Log.Warning("blastattack:" + blastAttack.damageType );
+            if ( blastAttack.HasModdedDamageType(JhinMod.Modules.Buffs.JhinMarkDamage) )
+            {
+                Log.Error("DAMAGE type found");
+                blastAttack.modifyOutgoingBlastInfoCallback = JhinUltDamageModify;
+            }
+            else
+            {
+                blastAttack.damageColorIndex = DamageColorIndex.Void;
+                Log.Error("DAMAGE type not found");
+            }
+        }
+
+        public static bool DelegateFunc_JhinUltDamageModify(BlastAttack blastAttack)
+        {
+            Log.Warning("blastattack:" + blastAttack.damageType);
+            if (blastAttack.HasModdedDamageType(JhinMod.Modules.Buffs.JhinMarkDamage))
+            {
+                Log.Error("DAMAGE type found");
+                blastAttack.modifyOutgoingBlastInfoCallback = JhinUltDamageModify;
+                return true;
+            }
+            else
+            {
+                blastAttack.damageColorIndex = DamageColorIndex.Void;
+                return false;
+            }
+        }
+
+        public static void JhinUltDamageModify(ref BlastAttack.BlastAttackDamageInfo blastAttackDamageInfo, BlastAttack.HitPoint hitPoint)
+        {
+            var missingHealthPercent = 1 - blastAttackDamageInfo.hitHealthComponent.combinedHealthFraction;
+            var newDamage = blastAttackDamageInfo.damage + (blastAttackDamageInfo.damage * (missingHealthPercent * Modules.Config.specialExecutePercentage.Value));
+            
+            Log.Error("DAMAGE MODIFIED: Old "+ blastAttackDamageInfo.damage + ", New " + newDamage);
+            blastAttackDamageInfo.damage = newDamage;
         }
 
         #region Heresy Skill Patches

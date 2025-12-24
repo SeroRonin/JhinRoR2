@@ -94,8 +94,7 @@ namespace JhinMod.SkillStates
                         damageColorIndex = DamageColorIndex.Default,
                         target = null,
                         speedOverride = CurtainCallShoot.projectileSpeed,
-                        fuseOverride = -1f,
-                        damageTypeOverride = DamageType.Generic
+                        fuseOverride = -1f
                     };
 
                     ProjectileManager.instance.FireProjectile( fireProjectileInfo );

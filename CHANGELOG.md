@@ -1,6 +1,14 @@
 # Delete your config files!
 Every time there is an update to configurable numbers, you need to delete your config files so that the game can generate a new one with the right default values and sliders. If there are no new config changes, you do not need to worry about this.
 
+## 1.4.4
+#### *General*
+* **[Addition]** Added character displays for some *__Seekers of the Storm__* and *__Alloyed Collective__* items
+* **[Bugfix]** Fixed an issue where SFX was not obeying the ingame setting for SFX volume
+* **[Bugfix]** Fixed an issue where you could fire the first shot of Jhin's next special during the exit animation
+* **[Bugfix]** Added proper code to handle execute damage on ult, changing the damage from two separated instances into one (`base damage` `execute damage` to `base damage + execute damage`)
+> Originally I did not know how to properly do this, so I just calculated and applied the ult's execute damage as a seperate instance. This has unintended behaviours but caused no major issues, so I left it alone for a while. Finally decided to fix it after learning IL code manipulation.
+
 ## 1.4.3
 #### *General*
 * **[Bugfix]** Fixed an issue introduced with SotS Phase 3 where Jhin would not show up in the character selection menu

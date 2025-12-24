@@ -180,7 +180,7 @@ Dark Cosmic as a skin is not possible as far as I am aware, at least not with th
 [^skinSFX]:
     There is also the option to override which set of SFX or VFX to use in the config. These do not require a restart, but may cause issues with model FX
 [^itemDisplay]:
-    SotS not supported yet, I don't own the DLC. Some items with minimal or lackluster visuals, such as Leeching Seed, are simply hidden. I simply could not find extra space to place certain items without non-sensically placing them around the cloak.
+    Some items with minimal or lackluster visuals, such as Leeching Seed, are simply hidden. I simply could not find extra space to place certain items without non-sensically placing them around the cloak.
 [^altAbility]:
     The planned ability would have jhin place down his traps, which would function as expected.
     Additionally, I want to implement shooting the traps to detonate the instantly, pushing the player back if they are close enough.

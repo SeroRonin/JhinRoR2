@@ -148,9 +148,7 @@ namespace JhinMod.SkillStates.BaseStates
 
             if (base.isAuthority && base.skillLocator)
             {
-                base.skillLocator.primary.UnsetSkillOverride(this, this.primaryOverrideSkillDef, GenericSkill.SkillOverridePriority.Replacement);
-                base.skillLocator.primary.UnsetSkillOverride(this, this.primaryOverrideCritSkillDef, GenericSkill.SkillOverridePriority.Replacement);
-                base.skillLocator.special.UnsetSkillOverride(this, this.specialCancelSkillDef, GenericSkill.SkillOverridePriority.Contextual);
+                ClearOverrides();
 
                 var slideSM = Helpers.GetEntityStateMachine(this.gameObject, "Slide");
                 slideSM.SetNextStateToMain();
@@ -182,6 +180,13 @@ namespace JhinMod.SkillStates.BaseStates
             }
         }
 
+        public void ClearOverrides()
+        {
+            base.skillLocator.primary.UnsetSkillOverride(this, this.primaryOverrideSkillDef, GenericSkill.SkillOverridePriority.Replacement);
+            base.skillLocator.primary.UnsetSkillOverride(this, this.primaryOverrideCritSkillDef, GenericSkill.SkillOverridePriority.Replacement);
+            base.skillLocator.special.UnsetSkillOverride(this, this.specialCancelSkillDef, GenericSkill.SkillOverridePriority.Contextual);
+        }
+
         public override InterruptPriority GetMinimumInterruptPriority()
         {
             return InterruptPriority.Any;
@@ -211,6 +216,11 @@ namespace JhinMod.SkillStates.BaseStates
             {
                 jhinStateController.ultHasSetLastShot = true;
                 SetOverride( primaryOverrideCritSkillDef, "primary" );
+            }
+
+            if (!jhinStateController.ultHasFiredLastShot && this.jhinStateController.ammoCount <= 0)
+            {
+                ClearOverrides();
             }
 
             //Do only once check

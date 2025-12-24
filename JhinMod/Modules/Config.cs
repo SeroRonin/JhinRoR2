@@ -59,6 +59,9 @@ namespace JhinMod.Modules
         public static ConfigEntry<SkinOptions> sfxOverride;
         public static ConfigEntry<SkinOptions> vfxOverride;
 
+        public static ConfigEntry<bool> devLocalMultiplayerTesting;
+        public static bool devLMTWasEnabled;
+
         //Unused atm, may use Lemonlust-based emote and VO code
         public static ConfigEntry<KeyCode> tauntKeybind;
         public static ConfigEntry<KeyCode> jokeKeybind;
@@ -200,11 +203,17 @@ namespace JhinMod.Modules
             sfxOverride = JhinPlugin.instance.Config.Bind<SkinOptions>(
                 new ConfigDefinition("Skins", "SFX Override"),
                 SkinOptions.Dynamic,
-                new ConfigDescription(CreateOptionDesc("If set, forces the mod to use SFX from a specific skin. Otherwise uses SFX from the player's respective skin, or base if none are available" + Environment.NewLine + Environment.NewLine + "Currently implemented: High Noon, Bloodmoon, Project", SkinOptions.Dynamic)));
+                new ConfigDescription(CreateOptionDesc("If set, forces the mod to use SFX from a specific skin. Otherwise uses SFX from the player's respective skin, or base if none are available", SkinOptions.Dynamic)));
             vfxOverride = JhinPlugin.instance.Config.Bind<SkinOptions>(
                 new ConfigDefinition("Skins", "VFX Override"),
                 SkinOptions.Dynamic,
                 new ConfigDescription(CreateOptionDesc("If set, forces the mod to use VFX from a specific skin. Otherwise uses VFX from the player's respective skin, or base if none are available" + Environment.NewLine + Environment.NewLine + "Currently implemented: Project (partial)", SkinOptions.Dynamic)));
+
+            devLocalMultiplayerTesting = JhinPlugin.instance.Config.Bind<bool>(
+                new ConfigDefinition("Developer", "Enable Local Multiplayer Testing"),
+                true,
+                new ConfigDescription(CreateOptionDesc("Enabled code used for testing multiplayer locally. THIS WILL BREAK REGULAR MULTIPLAYER IF ENABLED. Do not use unless testing.", true)));
+
 
             //Not Implemented
             /*
