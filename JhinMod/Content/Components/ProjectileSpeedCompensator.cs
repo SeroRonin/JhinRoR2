@@ -32,17 +32,17 @@ namespace JhinMod.Content.Components
 
         private void Start()
         {
-            simpleComponent = this.GetComponent<ProjectileSimple>();
-            controllerComponent = this.GetComponent<ProjectileController>();
-            explosionComponent = this.GetComponent<ProjectileImpactExplosion>();
+            simpleComponent = GetComponent<ProjectileSimple>();
+            controllerComponent = GetComponent<ProjectileController>();
+            explosionComponent = GetComponent<ProjectileImpactExplosion>();
 
             projectileSpeed = simpleComponent.desiredForwardSpeed;
-            previousPos = this.transform.position;
+            previousPos = transform.position;
         }
 
         private void LateUpdate()
         {
-            RaycastHit[] array = Physics.RaycastAll(previousPos, this.transform.forward, (projectileSpeed * Time.deltaTime), RoR2.LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
+            RaycastHit[] array = Physics.RaycastAll(previousPos, transform.forward, (projectileSpeed * Time.deltaTime), RoR2.LayerIndex.entityPrecise.mask, QueryTriggerInteraction.Ignore);
 
             foreach (RaycastHit hit in array) 
             {
@@ -50,11 +50,11 @@ namespace JhinMod.Content.Components
                 if ( !hit.collider.GetComponent<HurtBox>() ) continue;
                 if ( !hit.collider.GetComponent<HurtBox>().healthComponent ) continue;
 
-                this.transform.position = array.FirstOrDefault().transform.position;
+                transform.position = array.FirstOrDefault().transform.position;
                 break;
             }
 
-            previousPos = this.transform.position;
+            previousPos = transform.position;
         }
     }
 }

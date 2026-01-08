@@ -1,10 +1,5 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using UnityEngine;
-using UnityEngine.PlayerLoop;
+﻿using UnityEngine;
 using JhinMod.Modules;
-using R2API.Utils;
 
 namespace JhinMod.Content.Components
 {
@@ -29,14 +24,14 @@ namespace JhinMod.Content.Components
 
         private void Update()
         {
-            if ( !isActive )
+            if (!isActive)
             {
                 return;
             }
 
             timeActive += Time.deltaTime;
 
-            var distanceTravelled = initialDistance - (projectileSpeed * timeActive);
+            var distanceTravelled = initialDistance - projectileSpeed * timeActive;
             var y = Helpers.GetParabolaHeight(initialDistance, distanceTravelled);
 
             gameObject.transform.GetChild(0).localPosition = new Vector3(0, y, 0);

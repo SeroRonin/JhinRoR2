@@ -11,8 +11,8 @@ namespace JhinMod.Modules
 
         internal static void PopulateDisplays()
         {
-            PopulateFromBody("MageBody"); //commando is actually missing some displays
-            PopulateFromBody("LunarExploderBody"); //solely for the perfected crown
+            PopulateFromBody("CommandoBody"); //commando is actually missing some displays
+            //PopulateFromBody("LunarExploderBody"); //solely for the perfected crown
 
             PopulateCustomLightningArm();
 

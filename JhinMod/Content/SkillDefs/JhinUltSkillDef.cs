@@ -1,13 +1,13 @@
-﻿using System;
-using JetBrains.Annotations;
+﻿using JetBrains.Annotations;
 using UnityEngine;
 using RoR2.Skills;
 using RoR2;
 using JhinMod.Content.Components;
 using JhinMod.SkillStates.BaseStates;
 using EntityStates;
+using JhinMod.Modules;
 
-namespace JhinMod.Modules.SkillDefs
+namespace JhinMod.Content.SkillDefs
 {
     /// <summary>
     /// This SkillDef is used to disable the special skill while in use via JhinStateController
@@ -31,11 +31,11 @@ namespace JhinMod.Modules.SkillDefs
             EntityState jhinUltState = ((InstanceData)skillSlot.skillInstanceData).jhinUltState;
             var isUlting = jhinAmmoComponent.isUlting;
             var isExitingUlt = false;
-            if ( jhinUltState is JhinWeaponUltActiveState )
+            if (jhinUltState is JhinWeaponUltActiveState)
             {
                 isExitingUlt = (jhinUltState as JhinWeaponUltActiveState).startedExitEffects;
             }
-            return (isUlting && !isExitingUlt);
+            return isUlting && !isExitingUlt;
         }
         private static bool IsAttacking([NotNull] GenericSkill skillSlot)
         {

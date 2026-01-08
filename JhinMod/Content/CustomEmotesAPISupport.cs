@@ -1,11 +1,7 @@
 ﻿using EmotesAPI;
-using System;
-using System.Collections.Generic;
-using System.Text;
 using UnityEngine;
 using RoR2;
 using JhinMod.Content.Components;
-using System.Linq;
 using JhinMod.Modules;
 
 namespace JhinMod.Content

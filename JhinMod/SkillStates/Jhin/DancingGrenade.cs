@@ -6,12 +6,12 @@ using EntityStates;
 using EntityStates.Huntress.HuntressWeapon;
 using UnityEngine;
 using UnityEngine.Networking;
-using JhinMod.Modules.CustomProjectiles;
 using JhinMod.Modules;
 using R2API.Utils;
 using UnityEngine.UIElements;
 using R2API.Networking.Interfaces;
 using JhinMod.Content.Components;
+using JhinMod.Content.Projectiles;
 
 namespace JhinMod.SkillStates
 {

@@ -13,19 +13,19 @@ namespace JhinMod.Content.Components
 
         private void OnEnable()
         {
-            this.Invoke("PlaySelectSound", 0.1f);
+            Invoke("PlaySelectSound", 0.1f);
         }
 
         private void PlaySelectSound()
         {
-            this.soundUID = Helpers.PlaySound("RecallOut", this.gameObject, skinName: "Jhin");
+            soundUID = Helpers.PlaySound("RecallOut", gameObject, skinName: "Jhin");
         }
 
         private void OnDestroy()
         {
-            if ( this.soundUID != AkSoundEngine.AK_INVALID_PLAYING_ID )
+            if ( soundUID != AkSoundEngine.AK_INVALID_PLAYING_ID )
             {
-                AkSoundEngine.StopPlayingID( this.soundUID );
+                AkSoundEngine.StopPlayingID( soundUID );
             }
         }
     }

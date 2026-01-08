@@ -1,7 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
+﻿using System.Linq;
 using UnityEngine;
 using RoR2;
 
@@ -34,62 +31,62 @@ namespace JhinMod.Content.Components
 
         private void Awake()
         {
-            this.indicator = new Indicator(base.gameObject, LegacyResourcesAPI.Load<GameObject>(indicatorPrefab));
+            indicator = new Indicator(gameObject, LegacyResourcesAPI.Load<GameObject>(indicatorPrefab));
         }
 
         private void Start()
         {
-            this.characterBody = base.GetComponent<CharacterBody>();
-            this.inputBank = base.GetComponent<InputBankTest>();
-            this.teamComponent = base.GetComponent<TeamComponent>();
-            this.skillLocator = base.GetComponent<SkillLocator>();
+            characterBody = GetComponent<CharacterBody>();
+            inputBank = GetComponent<InputBankTest>();
+            teamComponent = GetComponent<TeamComponent>();
+            skillLocator = GetComponent<SkillLocator>();
         }
 
         public HurtBox GetTrackingTarget()
         {
-            return this.trackingTarget;
+            return trackingTarget;
         }
 
         private void OnEnable()
         {
-            this.indicator.active = true;
+            indicator.active = true;
         }
 
         private void OnDisable()
         {
-            this.indicator.active = false;
+            indicator.active = false;
         }
 
         private void FixedUpdate()
         {
-            if (this.skillLocator.secondary.skillOverrides.Length > 0)
-                this.indicator.active = false;
+            if (skillLocator.secondary.skillOverrides.Length > 0)
+                indicator.active = false;
             else 
-                this.indicator.active = true;
+                indicator.active = true;
 
-            this.trackerUpdateStopwatch += Time.fixedDeltaTime;
-            if (this.trackerUpdateStopwatch >= 1f / this.trackerUpdateFrequency)
+            trackerUpdateStopwatch += Time.fixedDeltaTime;
+            if (trackerUpdateStopwatch >= 1f / trackerUpdateFrequency)
             {
-                this.trackerUpdateStopwatch -= 1f / this.trackerUpdateFrequency;
-                HurtBox hurtBox = this.trackingTarget;
-                Ray aimRay = new Ray(this.inputBank.aimOrigin, this.inputBank.aimDirection);
-                this.SearchForTarget(aimRay);
-                this.indicator.targetTransform = (this.trackingTarget ? this.trackingTarget.transform : null);
+                trackerUpdateStopwatch -= 1f / trackerUpdateFrequency;
+                HurtBox hurtBox = trackingTarget;
+                Ray aimRay = new Ray(inputBank.aimOrigin, inputBank.aimDirection);
+                SearchForTarget(aimRay);
+                indicator.targetTransform = (trackingTarget ? trackingTarget.transform : null);
             }
         }
 
         private void SearchForTarget(Ray aimRay)
         {
-            this.search.teamMaskFilter = TeamMask.GetUnprotectedTeams(this.teamComponent.teamIndex);
-            this.search.filterByLoS = true;
-            this.search.searchOrigin = aimRay.origin;
-            this.search.searchDirection = aimRay.direction;
-            this.search.sortMode = BullseyeSearch.SortMode.Distance;
-            this.search.maxDistanceFilter = this.maxTrackingDistance;
-            this.search.maxAngleFilter = this.maxTrackingAngle;
-            this.search.RefreshCandidates();
-            this.search.FilterOutGameObject(base.gameObject);
-            this.trackingTarget = this.search.GetResults().FirstOrDefault<HurtBox>();
+            search.teamMaskFilter = TeamMask.GetUnprotectedTeams(teamComponent.teamIndex);
+            search.filterByLoS = true;
+            search.searchOrigin = aimRay.origin;
+            search.searchDirection = aimRay.direction;
+            search.sortMode = BullseyeSearch.SortMode.Distance;
+            search.maxDistanceFilter = maxTrackingDistance;
+            search.maxAngleFilter = maxTrackingAngle;
+            search.RefreshCandidates();
+            search.FilterOutGameObject(gameObject);
+            trackingTarget = search.GetResults().FirstOrDefault<HurtBox>();
         }
     }
 }

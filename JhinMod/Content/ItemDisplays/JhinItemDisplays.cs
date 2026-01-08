@@ -8,29 +8,33 @@ namespace JhinMod.Modules.Characters
     {
         protected override void SetItemDisplayRules(List<ItemDisplayRuleSet.KeyAssetRuleGroup> itemDisplayRules)
         {
-            //
-            // SAMPLE ENTRY
-            //
-            //itemDisplayRules.Add(new ItemDisplayRuleSet.KeyAssetRuleGroup
-            //{
-            //    keyAsset = RoR2Content.Equipment.TeamWarCry,
-            //    displayRuleGroup = new DisplayRuleGroup
-            //    {
-            //        rules = new ItemDisplayRule[]
-            //        {
-            //            new ItemDisplayRule
-            //            {
-            //                ruleType = ItemDisplayRuleType.ParentedPrefab,
-            //                followerPrefab = ItemDisplays.LoadDisplay("DisplayTeamWarCry"), //HIDDEN
-            //                childName = "Pelvis",
-            //                localPos = new Vector3(0F, 0F, 0F),
-            //                localAngles = new Vector3(0F, 0F, 0F),
-            //                localScale = new Vector3(0.01F, 0.01F, 0.01F),
-            //                limbMask = LimbFlags.None
-            //            }
-            //        }
-            //    }
-            //});
+
+            #region SAMPLE ENTRY
+
+            /*
+            itemDisplayRules.Add(new ItemDisplayRuleSet.KeyAssetRuleGroup
+            {
+                keyAsset = RoR2Content.Equipment.TeamWarCry,
+                displayRuleGroup = new DisplayRuleGroup
+                {
+                    rules = new ItemDisplayRule[]
+                    {
+                        new ItemDisplayRule
+                        {
+                            ruleType = ItemDisplayRuleType.ParentedPrefab,
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayTeamWarCry"), //HIDDEN
+                            childName = "Pelvis",
+                            localPos = new Vector3(0F, 0F, 0F),
+                            localAngles = new Vector3(0F, 0F, 0F),
+                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            limbMask = LimbFlags.None
+                        }
+                    }
+                }
+            });
+            */
+
+            #endregion
 
             #region Base Item Displays
             itemDisplayRules.Add(new ItemDisplayRuleSet.KeyAssetRuleGroup
@@ -2597,7 +2601,7 @@ namespace JhinMod.Modules.Characters
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
                             localScale = new Vector3(0.35F, 0.35F, 0.35F),
-                            limbMask = LimbFlags.None
+                            limbMask = LimbFlags.RightArm
                         }
                     }
                 }
@@ -2823,7 +2827,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplaySawmerangFollower"),
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplaySawmerang"),
                             childName = "Head",
                             localPos = new Vector3(0F, 0.21056F, 0F),
                             localAngles = new Vector3(90F, 0F, 0F),
@@ -2940,7 +2944,8 @@ namespace JhinMod.Modules.Characters
             });
             #endregion
 
-            #region Non-Void DLC1Content Items
+            #region DLC1Content Items
+            //  VOID ITEMS are listed next to their base counterpart
             itemDisplayRules.Add(new ItemDisplayRuleSet.KeyAssetRuleGroup
             {
                 keyAsset = DLC1Content.Items.AttackSpeedAndMoveSpeed,
@@ -2951,7 +2956,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayCoffee"), //HIDDEN
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayCoffee"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -2993,7 +2998,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayDelicateWatch"), //HIDDEN
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayDelicateWatch"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -3014,7 +3019,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayShippingRequestForm"), //HIDDEN
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayShippingRequestForm"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -3035,7 +3040,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayRollOfPennies"), //HIDDEN
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayRollOfPennies"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -3098,7 +3103,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayHealingPotion"), //HIDDEN
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayHealingPotion"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -3214,11 +3219,11 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayGrappleHook"), //HIDDEN
-                            childName = "Pelvis",
-                            localPos = new Vector3(0F, 0F, 0F),
-                            localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayGrappleHook"),
+                            childName = "Barrel",
+                            localPos = new Vector3(0F, 0.66219F, 0F),
+                            localAngles = new Vector3(-0.00001F, 180F, 180F),
+                            localScale = new Vector3(0.1F, 0.1F, 0.1F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -3235,7 +3240,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayOddlyShapedOpal"), //HIDDEN
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayOddlyShapedOpal"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -3277,7 +3282,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayShuriken"), //HIDDEN
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayShuriken"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -3298,7 +3303,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayBottledChaos"), //HIDDEN
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayBottledChaos"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -3361,7 +3366,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayGasTank"), //HIDDEN
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayGasTank"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -3382,7 +3387,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayMegaCrabItem"), //HIDDEN
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayMegaCrabItem"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -3520,7 +3525,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayMolotov"), //HIDDEN
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayMolotov"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -3541,7 +3546,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayExecutiveCard"), //HIDDEN
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayExecutiveCard"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -3562,7 +3567,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayVendingMachine"), //HIDDEN
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayVendingMachine"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -3578,7 +3583,7 @@ namespace JhinMod.Modules.Characters
             // Bolstering Lantern
             itemDisplayRules.Add(new ItemDisplayRuleSet.KeyAssetRuleGroup
             {
-                keyAsset = DLC2Content.Items.AttackSpeedPerNearbyAllyOrEnemy, // CONFIRM
+                keyAsset = DLC2Content.Items.AttackSpeedPerNearbyAllyOrEnemy,
                 displayRuleGroup = new DisplayRuleGroup
                 {
                     rules = new ItemDisplayRule[]
@@ -3586,7 +3591,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayRageCrystal"), //NOT ADJUSTED YET
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayRageCrystal"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -3608,7 +3613,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayTreasuryDividends"), //NOT ADJUSTED YET
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayTreasuryDividends"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -3632,7 +3637,7 @@ namespace JhinMod.Modules.Characters
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
                             followerPrefab = ItemDisplays.LoadDisplay("DisplayGrowthNectar"),
                             childName = "Head",
-                            localPos = new Vector3(0F, 0.11173F, -0.02F),
+                            localPos = new Vector3(0F, 0.11F, -0.03F),
                             localAngles = new Vector3(0F, 0F, 0F),
                             localScale = new Vector3(0.3F, 0.3F, 0.3F),
                             limbMask = LimbFlags.None
@@ -3652,11 +3657,11 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayDelayedDamage"), //NOT ADJUSTED YET
-                            childName = "Pelvis",
-                            localPos = new Vector3(0F, 0F, 0F),
-                            localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayDelayedDamage"),
+                            childName = "Head",
+                            localPos = new Vector3(0.03153F, 0.06386F, -0.10715F),
+                            localAngles = new Vector3(0F, 164.9873F, 180F),
+                            localScale = new Vector3(0.05F, 0.05F, 0.05F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -3674,11 +3679,11 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayChanceDoll"), //NOT ADJUSTED YET
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayChanceDoll"),
                             childName = "Pelvis",
-                            localPos = new Vector3(0F, 0F, 0F),
-                            localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            localPos = new Vector3(0.10417F, -0.02678F, -0.02628F),
+                            localAngles = new Vector3(348.347F, 113.8835F, 175.0751F),
+                            localScale = new Vector3(0.1F, 0.1F, 0.1F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -3722,7 +3727,7 @@ namespace JhinMod.Modules.Characters
                             childName = "Barrel",
                             localPos = new Vector3(0F, -0.088F, -0.233F),
                             localAngles = new Vector3(45F, 0F, 0F),
-                            localScale = new Vector3(0.1F, 0.1F, 0.1F),
+                            localScale = new Vector3(-0.1F, 0.1F, 0.1F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -3754,7 +3759,7 @@ namespace JhinMod.Modules.Characters
             // Sonorous Echos
             itemDisplayRules.Add(new ItemDisplayRuleSet.KeyAssetRuleGroup
             {
-                keyAsset = DLC2Content.Items.ItemDropChanceOnKill, // CONFIRM
+                keyAsset = DLC2Content.Items.ItemDropChanceOnKill,
                 displayRuleGroup = new DisplayRuleGroup
                 {
                     rules = new ItemDisplayRule[]
@@ -3762,11 +3767,11 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplaySonorousEcho"), //NOT ADJUSTED YET
-                            childName = "Pelvis",
-                            localPos = new Vector3(0F, 0F, 0F),
-                            localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplaySonorousEcho"),
+                            childName = "PauldronL",
+                            localPos = new Vector3(-0.04817F, -0.02486F, 0.04279F),
+                            localAngles = new Vector3(0F, 134.8839F, 0F),
+                            localScale = new Vector3(1F, 1F, 1F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -3776,7 +3781,7 @@ namespace JhinMod.Modules.Characters
             // Breaching Fin
             itemDisplayRules.Add(new ItemDisplayRuleSet.KeyAssetRuleGroup
             {
-                keyAsset = DLC2Content.Items.KnockBackHitEnemies, // CONFIRM
+                keyAsset = DLC2Content.Items.KnockBackHitEnemies,
                 displayRuleGroup = new DisplayRuleGroup
                 {
                     rules = new ItemDisplayRule[]
@@ -3784,11 +3789,11 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayKnockbackFin"), // ADJUST OR HIDE
-                            childName = "Pelvis",
-                            localPos = new Vector3(0F, 0F, 0F),
-                            localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayKnockbackFin"),
+                            childName = "Spine2",
+                            localPos = new Vector3(-0.00001F, 0.1527F, 0.0429F),
+                            localAngles = new Vector3(0F, 180F, 0F),
+                            localScale = new Vector3(0.5F, 0.5F, 0.5F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -3806,7 +3811,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayLowerPricedChests"), // ADJUST OR HIDE
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayLowerPricedChests"),
                             childName = "Floor",
                             localPos = new Vector3(0.5F, 1.75F, -0.55F),
                             localAngles = new Vector3(90F, 0F, 0F),
@@ -3828,11 +3833,11 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayMeteorAttackOnHighDamage"), // ADJUST OR HIDE
-                            childName = "Pelvis",
-                            localPos = new Vector3(0F, 0F, 0F),
-                            localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayMeteorAttackOnHighDamage"),
+                            childName = "Head",
+                            localPos = new Vector3(0.02167F, 0.01398F, -0.09024F),
+                            localAngles = new Vector3(359.4045F, 187.9697F, 338.9072F),
+                            localScale = new Vector3(0.2F, 0.2F, 0.2F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -3850,7 +3855,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayOnLevelUpFreeUnlock"), // ADJUST OR HIDE
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayOnLevelUpFreeUnlock"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -3860,7 +3865,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayOnLevelUpFreeUnlockTablet"), // ADJUST OR HIDE
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayOnLevelUpFreeUnlockTablet"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -3874,7 +3879,7 @@ namespace JhinMod.Modules.Characters
             // Elusive Antlers
             itemDisplayRules.Add(new ItemDisplayRuleSet.KeyAssetRuleGroup
             {
-                keyAsset = DLC2Content.Items.SpeedBoostPickup, // CONFIRM
+                keyAsset = DLC2Content.Items.SpeedBoostPickup,
                 displayRuleGroup = new DisplayRuleGroup
                 {
                     rules = new ItemDisplayRule[]
@@ -3914,7 +3919,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayElectricBoomerang"), //NOT ADJUSTED YET
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayElectricBoomerang"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -3958,7 +3963,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayNoxiousThorns"), //NOT ADJUSTED YET
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayNoxiousThorn"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -4025,11 +4030,11 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayHealAndRevive"), //NOT ADJUSTED YET
-                            childName = "Pelvis",
-                            localPos = new Vector3(0F, 0F, 0F),
-                            localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayHealAndRevive"),
+                            childName = "Spine2",
+                            localPos = new Vector3(0.0053F, 0.04113F, -0.18412F),
+                            localAngles = new Vector3(352.6416F, 273.0794F, 160.4931F),
+                            localScale = new Vector3(0.5F, 0.5F, 0.5F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -4051,9 +4056,9 @@ namespace JhinMod.Modules.Characters
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
                             followerPrefab = ItemDisplays.LoadDisplay("DisplayBarrierOnCooldown"), //NOT ADJUSTED YET
                             childName = "Pelvis",
-                            localPos = new Vector3(0F, 0F, 0F),
-                            localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            localPos = new Vector3(-0.10768F, 0.05629F, -0.06822F),
+                            localAngles = new Vector3(0F, 180F, 182.9624F),
+                            localScale = new Vector3(0.075F, 0.075F, 0.075F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -4063,7 +4068,7 @@ namespace JhinMod.Modules.Characters
             // Quick Fix
             itemDisplayRules.Add(new ItemDisplayRuleSet.KeyAssetRuleGroup
             {
-                keyAsset = DLC3Content.Items.BonusHealthBoost, // CONFIRM
+                keyAsset = DLC3Content.Items.BonusHealthBoost,
                 displayRuleGroup = new DisplayRuleGroup
                 {
                     rules = new ItemDisplayRule[]
@@ -4071,11 +4076,11 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayQuickFix"), //NOT ADJUSTED YET
-                            childName = "Pelvis",
-                            localPos = new Vector3(0F, 0F, 0F),
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayQuickFix"),
+                            childName = "Head",
+                            localPos = new Vector3(0F, 0.12243F, -0.01867F),
                             localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            localScale = new Vector3(0.2F, 0.2F, 0.2F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -4093,11 +4098,11 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayCookedSteakCurved"), //NOT ADJUSTED YET
-                            childName = "Pelvis",
-                            localPos = new Vector3(0F, 0F, 0F),
-                            localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayCookedSteakCurved"),
+                            childName = "ClavicleL",
+                            localPos = new Vector3(-0.12387F, 0.08206F, 0.09369F),
+                            localAngles = new Vector3(0F, 330F, 90F),
+                            localScale = new Vector3(0.1F, 0.1F, 0.1F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -4115,11 +4120,11 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("CritAtLowerElevationDisplay"), //NOT ADJUSTED YET
-                            childName = "Pelvis",
-                            localPos = new Vector3(0F, 0F, 0F),
-                            localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            followerPrefab = ItemDisplays.LoadDisplay("CritAtLowerElevationDisplay"),
+                            childName = "BarrelFlag2",
+                            localPos = new Vector3(0.04342F, 0.06776F, 0.00537F),
+                            localAngles = new Vector3(332.7342F, 80.7358F, 177.5736F),
+                            localScale = new Vector3(0.1F, 0.1F, 0.1F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -4137,11 +4142,11 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DronesDropDynamiteDisplay"), //NOT ADJUSTED YET
+                            followerPrefab = ItemDisplays.LoadDisplay("DronesDropDynamiteDisplay"),
                             childName = "Pelvis",
-                            localPos = new Vector3(0F, 0F, 0F),
-                            localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            localPos = new Vector3(-0.13253F, -0.00059F, 0.0629F),
+                            localAngles = new Vector3(3.66097F, 164.0753F, 270F),
+                            localScale = new Vector3(0.1F, 0.1F, 0.1F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -4159,11 +4164,11 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayDuplicator"), //NOT ADJUSTED YET
-                            childName = "Pelvis",
-                            localPos = new Vector3(0F, 0F, 0F),
-                            localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayDuplicator"),
+                            childName = "Pistol",
+                            localPos = new Vector3(-0.05076F, 0.03637F, 0F),
+                            localAngles = new Vector3(340F, 270F, 0F),
+                            localScale = new Vector3(0.1F, 0.1F, 0.1F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -4181,10 +4186,10 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayExtraEquipment"), //NOT ADJUSTED YET
-                            childName = "Pelvis",
-                            localPos = new Vector3(0F, 0.2F, 0.09F),
-                            localAngles = new Vector3(0F, 0F, 0F),
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayExtraEquipment"),
+                            childName = "Head",
+                            localPos = new Vector3(-0.03882F, 0.06561F, -0.06257F),
+                            localAngles = new Vector3(0F, 200F, 0F),
                             localScale = new Vector3(0.1F, 0.1F, 0.1F),
                             limbMask = LimbFlags.None
                         }
@@ -4235,7 +4240,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayPowerOrbSphere"), //NOT ADJUSTED YET
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayPowerOrbSphere"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -4257,11 +4262,11 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("PhysicsProjectileDisplay"), //NOT ADJUSTED YET
-                            childName = "Pelvis",
-                            localPos = new Vector3(0F, 0F, 0F),
-                            localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            followerPrefab = ItemDisplays.LoadDisplay("PhysicsProjectileDisplay"),
+                            childName = "Spine2",
+                            localPos = new Vector3(-0.00519F, 0.11937F, -0.14537F),
+                            localAngles = new Vector3(0F, 180F, 0F),
+                            localScale = new Vector3(0.025F, 0.025F, 0.025F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -4279,7 +4284,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayPowerCube"), //NOT ADJUSTED YET
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayPowerCube"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -4301,7 +4306,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayPowerOrbSphere"), //NOT ADJUSTED YET
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayPowerOrbSphere"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -4323,7 +4328,7 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayPowerPyramid"), //NOT ADJUSTED YET
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayPowerPyramid"), // Hidden
                             childName = "Pelvis",
                             localPos = new Vector3(0F, 0F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
@@ -4345,11 +4350,11 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("SharedSufferingDisplay"), //NOT ADJUSTED YET
-                            childName = "Pelvis",
-                            localPos = new Vector3(0F, 0F, 0F),
-                            localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            followerPrefab = ItemDisplays.LoadDisplay("SharedSufferingDisplay"),
+                            childName = "HandR",
+                            localPos = new Vector3(-0.00225F, 0.06563F, -0.00772F),
+                            localAngles = new Vector3(274.2241F, 180F, 198.6477F),
+                            localScale = new Vector3(0.075F, 0.075F, 0.075F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -4433,11 +4438,11 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("StewDisplay"), // Hidden
-                            childName = "Pelvis",
-                            localPos = new Vector3(0F, 0F, 0F),
-                            localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            followerPrefab = ItemDisplays.LoadDisplay("StewDisplay"),
+                            childName = "KneeR",
+                            localPos = new Vector3(-0.08196F, 0.01065F, 0.00918F),
+                            localAngles = new Vector3(0F, 0F, 100.0632F),
+                            localScale = new Vector3(0.05F, 0.05F, 0.05F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -4501,9 +4506,9 @@ namespace JhinMod.Modules.Characters
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
                             followerPrefab = ItemDisplays.LoadDisplay("DisplayEliteCollectiveHorn"),
                             childName = "Head",
-                            localPos = new Vector3(-0.05F, 0F, -0.1F),
+                            localPos = new Vector3(-0.05F, 0.035F, -0.1F),
                             localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.15F, 0.15F, 0.15F),
+                            localScale = new Vector3(0.1F, 0.1F, 0.1F),
                             limbMask = LimbFlags.None
                         },
                         new ItemDisplayRule
@@ -4511,9 +4516,9 @@ namespace JhinMod.Modules.Characters
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
                             followerPrefab = ItemDisplays.LoadDisplay("DisplayEliteCollectiveHorn"),
                             childName = "Head",
-                            localPos = new Vector3(0.05F, 0F, -0.1F),
+                            localPos = new Vector3(0.05F, 0.035F, -0.1F),
                             localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(-0.15F, 0.15F, 0.15F),
+                            localScale = new Vector3(-0.1F, 0.1F, 0.1F),
                             limbMask = LimbFlags.None
                         },
                         new ItemDisplayRule
@@ -4521,9 +4526,9 @@ namespace JhinMod.Modules.Characters
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
                             followerPrefab = ItemDisplays.LoadDisplay("DisplayEliteCollectiveRing"),
                             childName = "Head",
-                            localPos = new Vector3(0F, 0.05F, 0F),
+                            localPos = new Vector3(0F, 0.05F, -0.05F),
                             localAngles = new Vector3(0F, 180F, 0F),
-                            localScale = new Vector3(0.15F, 0.15F, 0.15F),
+                            localScale = new Vector3(0.1F, 0.1F, 0.1F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -4541,11 +4546,11 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("DisplayGroundEnemies"), //NOT ADJUSTED YET
-                            childName = "Pelvis",
-                            localPos = new Vector3(0F, 0F, 0F),
+                            followerPrefab = ItemDisplays.LoadDisplay("DisplayGroundEnemies"),
+                            childName = "BarrelFlag2",
+                            localPos = new Vector3(0.04191F, 0.04009F, 0F),
                             localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            localScale = new Vector3(0.05F, 0.05F, 0.05F),
                             limbMask = LimbFlags.None
                         }
                     }
@@ -4563,11 +4568,11 @@ namespace JhinMod.Modules.Characters
                         new ItemDisplayRule
                         {
                             ruleType = ItemDisplayRuleType.ParentedPrefab,
-                            followerPrefab = ItemDisplays.LoadDisplay("ParryDisplay"), //NOT ADJUSTED YET
-                            childName = "Pelvis",
-                            localPos = new Vector3(0F, 0F, 0F),
-                            localAngles = new Vector3(0F, 0F, 0F),
-                            localScale = new Vector3(0.01F, 0.01F, 0.01F),
+                            followerPrefab = ItemDisplays.LoadDisplay("ParryDisplay"),
+                            childName = "PauldronR",
+                            localPos = new Vector3(0.17735F, 0.00881F, 0.05689F),
+                            localAngles = new Vector3(0F, 107.083F, 270F),
+                            localScale = new Vector3(1F, 1F, 1F),
                             limbMask = LimbFlags.None
                         }
                     }

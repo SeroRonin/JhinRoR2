@@ -7,7 +7,7 @@ using UnityEngine.Networking;
 using UnityEngine;
 using JhinMod.Modules;
 using R2API.Utils;
-using JhinMod.Modules.SkillDefs;
+using JhinMod.Content.SkillDefs;
 
 namespace JhinMod.SkillStates.BaseStates
 {

@@ -103,7 +103,7 @@ namespace JhinMod
             On.RoR2.UI.HUD.Awake += HUD_Awake;
             RoR2.UI.HUD.onHudTargetChangedGlobal += HUD_onHudTargetChangedGlobal;
 
-            JhinPatch_ProjectileExplosion_DetonateServer();
+            //JhinPatch_ProjectileExplosion_DetonateServer();
 
             //Hooks of Heresy
             On.EntityStates.Mage.Weapon.BaseChargeBombState.OnEnter += SlicingMaelstrom_Charge_OnEnter;
@@ -327,6 +327,11 @@ namespace JhinMod
             return movespeedBonus;
         }
 
+        /*
+         * Ult Projectile Patch, not working
+         * Replacing with custom component for now
+         * 
+
         public static void JhinPatch_ProjectileExplosion_DetonateServer()
         {
             IL.RoR2.Projectile.ProjectileExplosion.DetonateServer += (il) =>
@@ -342,7 +347,7 @@ namespace JhinMod
                 {
                     Log.Warning(il.Method.Name + " ILCursor didn't find blastAttack assignment! Relying on default value");
                 }
-                */
+                ****
 
                 if (c.TryGotoNext(
                         x => x.MatchLdloc( 1 ),
@@ -356,11 +361,11 @@ namespace JhinMod
                      * {
                      *      blastAttack.modifyOutgoingBlastInfoCallback = JhinUltDamageModify;
                      * }
-                     */
+                     ****
 
                     /*
                      *  Action version
-                     */
+                     ****
 
                     // Load local var 1: blastAttack
                     c.EmitDelegate<Action>(DelegateMethod_PrintTest);
@@ -376,7 +381,7 @@ namespace JhinMod
                     // Pass to delegate action to check if we need to add the callback before firing this explosion
                     c.EmitDelegate<Func<BlastAttack, bool>>(DelegateFunc_JhinUltDamageModify);
                     c.Emit(OpCodes.Pop);
-                    */
+                    ****
 
                     Log.Info(il.ToString());
                 }
@@ -433,6 +438,8 @@ namespace JhinMod
             Log.Error("DAMAGE MODIFIED: Old "+ blastAttackDamageInfo.damage + ", New " + newDamage);
             blastAttackDamageInfo.damage = newDamage;
         }
+
+        */
 
         #region Heresy Skill Patches
         //Here we add hooks that patch some logic into Heresy Skill Overrides, so that they function properly with the custom ammo logic

@@ -216,7 +216,7 @@ namespace JhinMod.SkillStates
             if (effectPrefab != null)
             {
                 //Assign variables to custom component
-                var tracerComp = effectPrefab.GetComponent<CustomTracer>();
+                var tracerComp = effectPrefab.GetComponent<BulletTracer>();
                 tracerComp.origin = aimRay.origin;
                 tracerComp.target = raycastHit.collider != null ? raycastHit.point : aimRay.origin + (aimRay.direction * WhisperPrimary.range); //Use raycast hit or max range
                 tracerComp.projectileSpeed = 250f;

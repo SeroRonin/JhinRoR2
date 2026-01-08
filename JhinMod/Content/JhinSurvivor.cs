@@ -1,5 +1,4 @@
 ﻿using BepInEx.Configuration;
-using IL.RoR2.Orbs;
 using JhinMod.Content.Components;
 using JhinMod.Modules.Characters;
 using RoR2;
@@ -9,7 +8,7 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using JhinMod.SkillStates.BaseStates;
-using JhinMod.Modules.SkillDefs;
+using JhinMod.Content.SkillDefs;
 
 namespace JhinMod.Modules.Survivors
 {

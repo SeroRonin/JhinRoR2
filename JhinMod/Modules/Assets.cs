@@ -5,12 +5,8 @@ using UnityEngine.Networking;
 using RoR2;
 using System.IO;
 using System.Collections.Generic;
-using RoR2.UI;
 using System;
-using IL.RoR2.Orbs;
-using RoR2.Orbs;
 using JhinMod.Content.Components;
-using static RoR2.VFXAttributes;
 
 namespace JhinMod.Modules
 {
@@ -288,7 +284,7 @@ namespace JhinMod.Modules
                 return null;
             }
 
-            newEffect.AddComponent<CustomTracer>();
+            newEffect.AddComponent<BulletTracer>();
             newEffect.AddComponent<DestroyOnTimer>().duration = 12;
             newEffect.AddComponent<NetworkIdentity>();
             newEffect.AddComponent<VFXAttributes>().vfxPriority = VFXAttributes.VFXPriority.Always;

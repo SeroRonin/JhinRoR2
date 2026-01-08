@@ -1,7 +1,6 @@
 ﻿using UnityEngine;
 using UnityEngine.Networking;
 using RoR2;
-using R2API.Utils;
 using EntityStates;
 using JhinMod.SkillStates;
 using JhinMod.SkillStates.BaseStates;
@@ -45,22 +44,22 @@ namespace JhinMod.Content.Components
 
         private void Awake()
         {
-            jhinStateMachine = Helpers.GetEntityStateMachine(this.gameObject, "WeaponMode");
-            var modelLocator = this.GetComponent<ModelLocator>();
+            jhinStateMachine = Helpers.GetEntityStateMachine(gameObject, "WeaponMode");
+            var modelLocator = GetComponent<ModelLocator>();
             modelAnimator = modelLocator.modelTransform.GetComponent<Animator>();
         }
 
         private void Start()
         {
-            this.ammoCount = ammoMax;
-            this.reloadStopwatch = 0f;
+            ammoCount = ammoMax;
+            reloadStopwatch = 0f;
 
             if (modelFX == null)
             {
-                var modelFXprefab = Helpers.GetVFXDynamic("ModelFX", this.gameObject);
+                var modelFXprefab = Helpers.GetVFXDynamic("ModelFX", gameObject);
                 if (modelFXprefab != null)
                 {
-                    modelFX = UnityEngine.Object.Instantiate<GameObject>(modelFXprefab, this.gameObject.transform); 
+                    modelFX = Instantiate(modelFXprefab, gameObject.transform); 
                     var bindPairComp = modelFX.GetComponent<BindPairLocator>();
                     bindPairComp.target = base.gameObject.GetComponent<ModelLocator>()?.modelTransform.gameObject;
                     bindPairComp.BindPairs();
@@ -70,31 +69,34 @@ namespace JhinMod.Content.Components
 
         private void FixedUpdate()
         {
-            this.UpdateTimers();
+            UpdateTimers();
 
             if (!isUlting)
             {
-                //Start reload from autoreload timer
-                if (!this.startedReload && this.reloadStopwatch >= this.reloadAutoDelay)
+                //Start reload from empty criteria
+                if (!startedReload )
                 {
-                    this.EnterReloadState();
+                    //Start reload from autoreload timer
+                    if (reloadStopwatch >= reloadAutoDelay)
+                    {
+                        EnterReloadState();
+                    }
+                    if (ammoCount <= 0)
+                    {
+                        //Start reload from last bullet fired
+                        if (!interrupted && timeSinceFire < 0.5f)
+                        {
+                            EnterReloadState();
+                        }
+                        //Start reload from grace delay, used to adjust how long to wait after interrupting reload with another skill
+                        else if (reloadStopwatch > reloadGraceDelay)
+                        {
+                            EnterReloadState();
+                        }
+                    }
                 }
 
-                //Start reload from empty criteria
-                if (!this.startedReload && this.ammoCount <= 0)
-                {
-                    //Start reload from last bullet fired
-                    if (!this.interrupted && this.timeSinceFire < 0.5f)
-                    {
-                        this.EnterReloadState();
-                    }
-                    //Start reload from grace delay, used to adjust how long to wait after interrupting reload with another skill
-                    else if (this.reloadStopwatch > this.reloadGraceDelay)
-                    {
-                        this.EnterReloadState();
-                    }
-                }
-                if ( this.ammoCount == 1 )
+                if ( ammoCount == 1 )
                 {
                     if ( !passiveCritArmed )
                     {
@@ -104,12 +106,12 @@ namespace JhinMod.Content.Components
                 }
                 else if ( passiveCritArmed )
                 { 
-                    this.passiveCritArmed = false;
+                    passiveCritArmed = false;
                     jhinStateMachine.SetNextStateToMain();
                 }
             }
 
-            modelAnimator.SetFloat("Reload.playbackRate", this.paused ? 0f : 1f);
+            modelAnimator.SetFloat("Reload.playbackRate", paused ? 0f : 1f);
 
         }
 
@@ -118,35 +120,35 @@ namespace JhinMod.Content.Components
         {
             if (!paused)
             {
-                this.timeSinceFire += Time.deltaTime;
+                timeSinceFire += Time.deltaTime;
 
                 //We still have bullets, reset timer if not already reset
-                if ( this.CanStartReload() && !paused )
+                if ( CanStartReload() && !paused )
                 {
-                    this.reloadStopwatch += Time.deltaTime;
+                    reloadStopwatch += Time.deltaTime;
                 }
                 //We have max bullets, reset timer if not already reset
-                else if ( this.reloadStopwatch != 0  )
+                else if ( reloadStopwatch != 0  )
                 {
-                    this.reloadStopwatch = 0f;
+                    reloadStopwatch = 0f;
                 }
             }
             else 
             {
                 if ( ammoCount >= 0 )
                 {
-                    this.reloadStopwatch = 0f;
+                    reloadStopwatch = 0f;
                 }
                 else
-                    this.reloadStopwatch = reloadAutoDelay;
+                    reloadStopwatch = reloadAutoDelay;
 
             }
         }
 
         public bool CanStartReload()
         {
-            if (this.startedReload) return false;
-            if (this.ammoCount < this.ammoMax) return true;
+            if (startedReload) return false;
+            if (ammoCount < ammoMax) return true;
             return false;
         }
 
@@ -155,7 +157,7 @@ namespace JhinMod.Content.Components
             var skillLocator = GetComponent<SkillLocator>();
             skillLocator.primary.stateMachine.SetNextState( new WhisperReload());
 
-            this.startedReload = true;
+            startedReload = true;
         }
 
         public void Reload( bool full = false, int count = 1)
@@ -163,13 +165,13 @@ namespace JhinMod.Content.Components
             if (full) ammoCount = ammoMax;
             else ammoCount += count;
 
-            this.ResetReload();
+            ResetReload();
         }
 
         public void PauseReload(bool interrupt = false, float delay = 1f )
         {
-            this.paused = true;
-            this.ResetReload(interrupt, delay);
+            paused = true;
+            ResetReload(interrupt, delay);
         }
 
         public void StopReload( bool interrupt = false, float delay = 1f, bool ignoreStateChange = false )
@@ -178,24 +180,24 @@ namespace JhinMod.Content.Components
 
             skillLocator.primary.stateMachine.SetNextStateToMain();
 
-            this.paused = false;
+            paused = false;
 
-            this.ResetReload( interrupt, delay );
+            ResetReload( interrupt, delay );
         }
 
         public void ResetReload( bool interrupt = false, float delay = 1f)
         {
             Helpers.StopSound("Reloads", base.gameObject);
 
-            this.startedReload = false;
-            this.reloadGraceDelay = delay;
-            this.reloadStopwatch = 0f;
-            this.interrupted = interrupt;
+            startedReload = false;
+            reloadGraceDelay = delay;
+            reloadStopwatch = 0f;
+            interrupted = interrupt;
         }
 
         public void TakeAmmo( int ammo )
         {
-            if (this.CanTakeAmmo(ammo) )
+            if (CanTakeAmmo(ammo) )
             {
                 ammoCount -= ammo;
             }
@@ -210,10 +212,10 @@ namespace JhinMod.Content.Components
 
         public void ResetUlt()
         {
-            this.ultHasSetLastShot = false;
-            this.ultHasFiredLastShot = false;
-            this.StopReload( true );
-            this.Reload( true );
+            ultHasSetLastShot = false;
+            ultHasFiredLastShot = false;
+            StopReload( true );
+            Reload( true );
         }
 
 
@@ -221,7 +223,7 @@ namespace JhinMod.Content.Components
         {
             if (forceAll)
             {
-                writer.Write(this.ammoCount);
+                writer.Write(ammoCount);
                 return true;
             }
             bool flag = false;
@@ -232,7 +234,7 @@ namespace JhinMod.Content.Components
                     writer.WritePackedUInt32(base.syncVarDirtyBits);
                     flag = true;
                 }
-                writer.Write(this.ammoCount);
+                writer.Write(ammoCount);
             }
             if (!flag)
             {
@@ -245,13 +247,13 @@ namespace JhinMod.Content.Components
         {
             if (initialState)
             {
-                this.ammoCount = reader.ReadInt16();
+                ammoCount = reader.ReadInt16();
                 return;
             }
             int num = (int)reader.ReadPackedUInt32();
             if ((num & 1) != 0)
             {
-                this.ammoCount = reader.ReadInt16();
+                ammoCount = reader.ReadInt16();
             }
         }
     }

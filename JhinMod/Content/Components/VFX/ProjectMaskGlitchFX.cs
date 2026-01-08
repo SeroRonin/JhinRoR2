@@ -1,7 +1,8 @@
-﻿using System;
-using System.Collections.Generic;
+﻿using System.Collections.Generic;
 using UnityEngine;
 
+namespace JhinMod.Content.Components
+{
     /// <summary>
     /// Component that animates Project Jhin's mask
     /// </summary>
@@ -67,7 +68,7 @@ using UnityEngine;
             {
                 if (timeSinceMask > maskFrameHoldTime)
                 {
-                    RollMask( maskGlitchChance );
+                    RollMask(maskGlitchChance);
                 }
 
             }
@@ -76,14 +77,14 @@ using UnityEngine;
             {
                 if (timeSinceGlitch > glitchFrameHoldTime)
                 {
-                    RollGlitchOverlay( maskGlitchMultipleChance );
+                    RollGlitchOverlay(maskGlitchMultipleChance);
                 }
             }
             if (timeSinceGlitch > minimumStableTime)
             {
                 if (timeSinceGlitch > glitchFrameHoldTime)
                 {
-                    RollGlitchOverlay( maskGlitchChance );
+                    RollGlitchOverlay(maskGlitchChance);
                 }
             }
 
@@ -127,7 +128,7 @@ using UnityEngine;
 
                 var xOffset = UnityEngine.Random.Range(0, 1f);
                 var yOffset = UnityEngine.Random.Range(0, 1f);
-                maskRenderer.materials[0].SetVector("_GlitchOffset", new Vector2(xOffset,yOffset));
+                maskRenderer.materials[0].SetVector("_GlitchOffset", new Vector2(xOffset, yOffset));
 
                 glitchFrameHoldTime = UnityEngine.Random.Range(glitchFrameHoldMin, glitchFrameHoldMax);
                 timeSinceGlitch = 0;
@@ -139,3 +140,4 @@ using UnityEngine;
             maskRenderer.materials[0].SetInt("_GlitchActive", glitchActive);
         }
     }
+}

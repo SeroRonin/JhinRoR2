@@ -37,8 +37,7 @@ namespace JhinMod.Modules
             ProjectileDamage pd = rocketPrefab.GetComponent<ProjectileDamage>();
             pd.damageType = DamageTypeCombo.GenericSpecial;
             pd.damageType.AddModdedDamageType(Modules.Buffs.JhinMarkDamage);
-            Log.Error(pd.damageType);
-            Log.Error(pd.damageType.HasAnyModdedDamageType());
+
             ProjectileSimple ps = rocketPrefab.GetComponent<ProjectileSimple>();
             ps.desiredForwardSpeed = 150f;
             ps.lifetime = 20f;
@@ -53,7 +52,9 @@ namespace JhinMod.Modules
             }
             CustomProjectileImpactExplosion impactExplosionComponent = rocketPrefab.AddComponent<CustomProjectileImpactExplosion>(); 
             */
-            ProjectileImpactExplosion impactExplosionComponent = rocketPrefab.GetComponent<ProjectileImpactExplosion>();
+            ProjectileImpactExplosion origImpactExplosionComponent = rocketPrefab.GetComponent<ProjectileImpactExplosion>();
+            GameObject.Destroy(origImpactExplosionComponent);
+            JhinUltProjectileImpactExplosion impactExplosionComponent = rocketPrefab.AddComponent<JhinUltProjectileImpactExplosion>();
             InitializeImpactExplosion(impactExplosionComponent);
 
             //REPLACE, using default assets

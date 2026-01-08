@@ -1,11 +1,10 @@
-﻿using System;
-using JetBrains.Annotations;
+﻿using JetBrains.Annotations;
 using UnityEngine;
 using RoR2.Skills;
 using RoR2;
 using JhinMod.Content.Components;
 
-namespace JhinMod.Modules.SkillDefs
+namespace JhinMod.Content.SkillDefs
 {
     /// <summary>
     /// This SkillDef is used to disable the primary skill when we run out of ammo via JhinStateController

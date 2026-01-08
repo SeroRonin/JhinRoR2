@@ -1,17 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-using UnityEngine;
-using UnityEngine.PlayerLoop;
-using JhinMod.Modules;
-using R2API.Utils;
+﻿using UnityEngine;
 
 namespace JhinMod.Content.Components
 {
     /// <summary>
     /// Component that creates moving VFX objects to replicate tracers
     /// </summary>
-    public class CustomTracer : MonoBehaviour
+    public class BulletTracer : MonoBehaviour
     {
         public float maxDistance = 1000f;
         public float projectileSpeed = 100f;

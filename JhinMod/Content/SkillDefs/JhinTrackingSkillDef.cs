@@ -1,11 +1,10 @@
-﻿using System;
-using JetBrains.Annotations;
+﻿using JetBrains.Annotations;
 using UnityEngine;
 using RoR2.Skills;
 using RoR2;
 using JhinMod.Content.Components;
 
-namespace JhinMod.Modules.SkillDefs
+namespace JhinMod.Content.SkillDefs
 {
     /// <summary>
     /// This SkillDef used by Dancing Grenade to retrieve tracking data, almost 1:1 with Huntress' tracking SkillDef
