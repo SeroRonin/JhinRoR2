@@ -463,6 +463,27 @@ namespace JhinMod.Modules.Survivors
 
             #endregion
 
+            #region Soul Fighter
+
+            //Create SkinDef
+            SkinDef arcanaSkin = Modules.Skins.CreateSkinDef(JHIN_PREFIX + "ARCANA_SKIN_NAME",
+                Asset.mainAssetBundle.LoadAsset<Sprite>("texArcanaSkinIcon"),
+                defaultRendererinfos,
+                prefabCharacterModel.gameObject);
+
+            //Replace mesh
+            arcanaSkin.meshReplacements = Modules.Skins.getMeshReplacements(defaultRendererinfos,
+                "jhinMeshArcana",
+                "jhinMeshArcana_weapon");
+
+            //Replace material
+            arcanaSkin.rendererInfos[0].defaultMaterial = Modules.Materials.CreateHopooMaterial("matJhinArcana");
+            arcanaSkin.rendererInfos[1].defaultMaterial = Modules.Materials.CreateHopooMaterial("matJhinArcana");
+
+            skins.Add(arcanaSkin);
+
+            #endregion
+
             //uncomment this when you have a mastery skin
             #region MasterySkin
             /*

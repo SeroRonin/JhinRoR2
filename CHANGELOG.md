@@ -1,13 +1,17 @@
 # Delete your config files!
 Every time there is an update to configurable numbers, you need to delete your config files so that the game can generate a new one with the right default values and sliders. If there are no new config changes, you do not need to worry about this.
 
-## 1.4.4
+## 1.5.0
+Was updating the mod for DLC3 but there were no issues aside from missing item displays, so I added some of those while fixing up DLC2 items and decided, why not just add the Arcana skin while I'm at it
+Still haven't looked into multiplayer issues but I just don't have the time for indepth testing at the moment.
+
 #### *General*
-* **[Addition]** Added character displays for some *__Seekers of the Storm__* and *__Alloyed Collective__* items
+* **[Addition]** Added Skin: Arcana Jhin (including SFX)
+* **[Addition]** Added Skin/Model FX for the following skins: Empyrean (Scrolling cape), Shan Hai Scrolls (Scrolling clouds on front of cloak), and Arcana (Scrolling Sigils)
+* **[Addition]** Added item display rules for some *__Seekers of the Storm__* and *__Alloyed Collective__* items
 * **[Bugfix]** Fixed an issue where SFX was not obeying the ingame setting for SFX volume
 * **[Bugfix]** Fixed an issue where you could fire the first shot of Jhin's next special during the exit animation
 * **[Bugfix]** Added proper code to handle execute damage on ult, changing the damage from two separated instances into one (`base damage` `execute damage` to `base damage + execute damage`)
-> Originally I did not know how to properly do this, so I just calculated and applied the ult's execute damage as a seperate instance. This has unintended behaviours but caused no major issues, so I left it alone for a while. Finally decided to fix it after learning IL code manipulation.
 
 ## 1.4.3
 #### *General*
@@ -28,7 +32,7 @@ Updated changelog on Thunderstore
 This major update notably cuts down file size, adds in the Soul Fighter skin, SFX for rest of the skins, and some code changes including some more VFX!
 
 The biggest thing is compressed audio, which brings the mod down to 1/3rd the filesize of the previous patch, even with all the new audio added (the file size doubled before I compressed everything :skull:) If you notice any issues with the audio because of this, please let me know!
-The currently implemeted VFX changes include Project Jhin's mask and ult overlay, as well as DWG's wngs (with animations). The current plan for other VFX is to create a set of particles for the base skin, then use thoses to create color swaps for all the other skins, until I bother to create unique VFX for each.
+The currently implemeted VFX changes include Project Jhin's mask and ult overlay, as well as DWG's wings (with animations). The current plan for other VFX is to create a set of particles for the base skin, then use thoses to create color swaps for all the other skins, until I bother to create unique VFX for each.
 
 The next major update will likely be centered around fixing some multiplayer bugs
 

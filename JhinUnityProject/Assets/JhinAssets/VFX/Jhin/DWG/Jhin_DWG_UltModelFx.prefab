@@ -74,9 +74,9 @@ PrefabInstance:
       objectReference: {fileID: 2100000, guid: 7da1b268aa9f24d4a96b7c3be4e7adb5, type: 2}
     m_RemovedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: c1a40588fc8014641ab7d6bb9edfaada, type: 3}
---- !u!4 &5956147749402868653 stripped
+--- !u!4 &4979422233006535185 stripped
 Transform:
-  m_CorrespondingSourceObject: {fileID: -6627442430102462105, guid: c1a40588fc8014641ab7d6bb9edfaada,
+  m_CorrespondingSourceObject: {fileID: -5497607855248037669, guid: c1a40588fc8014641ab7d6bb9edfaada,
     type: 3}
   m_PrefabInstance: {fileID: 8552024440534358730}
   m_PrefabAsset: {fileID: 0}
@@ -120,5 +120,5 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   transformPairs:
-  - name: Root
-    transform: {fileID: 5956147749402868653}
+  - name: ArmatureRoot
+    transform: {fileID: 4979422233006535185}

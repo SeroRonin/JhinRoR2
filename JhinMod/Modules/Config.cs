@@ -377,6 +377,7 @@ namespace JhinMod.Modules
             DWG,
             Empyrean,
             SoulFighter,
+            Arcana,
             Dynamic
         }
     }

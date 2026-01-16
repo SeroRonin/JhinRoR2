@@ -1,0 +1,113 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1001 &4414782585709843991
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    m_TransformParent: {fileID: 0}
+    m_Modifications:
+    - target: {fileID: -8679921383154817045, guid: 96ec67a07612b7a41894079fdd0ee413,
+        type: 3}
+      propertyPath: m_RootOrder
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 96ec67a07612b7a41894079fdd0ee413,
+        type: 3}
+      propertyPath: m_LocalPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 96ec67a07612b7a41894079fdd0ee413,
+        type: 3}
+      propertyPath: m_LocalPosition.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 96ec67a07612b7a41894079fdd0ee413,
+        type: 3}
+      propertyPath: m_LocalPosition.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 96ec67a07612b7a41894079fdd0ee413,
+        type: 3}
+      propertyPath: m_LocalRotation.w
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 96ec67a07612b7a41894079fdd0ee413,
+        type: 3}
+      propertyPath: m_LocalRotation.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 96ec67a07612b7a41894079fdd0ee413,
+        type: 3}
+      propertyPath: m_LocalRotation.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 96ec67a07612b7a41894079fdd0ee413,
+        type: 3}
+      propertyPath: m_LocalRotation.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 96ec67a07612b7a41894079fdd0ee413,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 96ec67a07612b7a41894079fdd0ee413,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -8679921383154817045, guid: 96ec67a07612b7a41894079fdd0ee413,
+        type: 3}
+      propertyPath: m_LocalEulerAnglesHint.z
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: -6576535940917728403, guid: 96ec67a07612b7a41894079fdd0ee413,
+        type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 192b52b5bac5bbe4380de9263f19e138, type: 2}
+    - target: {fileID: -6576535940917728403, guid: 96ec67a07612b7a41894079fdd0ee413,
+        type: 3}
+      propertyPath: m_Materials.Array.data[1]
+      value: 
+      objectReference: {fileID: 2100000, guid: b515921d01eb4ee4a8daaec62621afbe, type: 2}
+    - target: {fileID: 919132149155446097, guid: 96ec67a07612b7a41894079fdd0ee413,
+        type: 3}
+      propertyPath: m_Name
+      value: Jhin_Empyrean_CapeFX
+      objectReference: {fileID: 0}
+    - target: {fileID: 919132149155446097, guid: 96ec67a07612b7a41894079fdd0ee413,
+        type: 3}
+      propertyPath: m_IsActive
+      value: 1
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 96ec67a07612b7a41894079fdd0ee413, type: 3}
+--- !u!1 &3568289679761337158 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 919132149155446097, guid: 96ec67a07612b7a41894079fdd0ee413,
+    type: 3}
+  m_PrefabInstance: {fileID: 4414782585709843991}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1275265028032441298
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3568289679761337158}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 261c50d8a80898e4ebf2e8e415ea6766, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  transformPairs:
+  - name: ArmatureRoot
+    transform: {fileID: 9090886686414069534}
+--- !u!4 &9090886686414069534 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: -4364792771629217527, guid: 96ec67a07612b7a41894079fdd0ee413,
+    type: 3}
+  m_PrefabInstance: {fileID: 4414782585709843991}
+  m_PrefabAsset: {fileID: 0}

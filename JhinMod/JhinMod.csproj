@@ -22,6 +22,7 @@
 	<None Remove="SoundBanks\DWGJhinBank.bnk" />
 	<None Remove="SoundBanks\EmpyreanJhinBank.bnk" />
 	<None Remove="SoundBanks\SoulFighterJhinBank.bnk" />
+	<None Remove="SoundBanks\ArcanaJhinBank.bnk" />
     <None Remove="Modules\Characters\Jhin.cs~RF6221a098.TMP" />
     <None Remove="jhinassetbundle" />
   </ItemGroup>
@@ -47,6 +48,7 @@
 	<EmbeddedResource Include="SoundBanks\DWGJhinBank.bnk" />
 	<EmbeddedResource Include="SoundBanks\EmpyreanJhinBank.bnk" />
 	<EmbeddedResource Include="SoundBanks\SoulFighterJhinBank.bnk" />
+	<EmbeddedResource Include="SoundBanks\ArcanaJhinBank.bnk" />
     <EmbeddedResource Include="jhinassetbundle" />
   </ItemGroup>
 

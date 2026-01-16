@@ -24,43 +24,37 @@ namespace JhinMod.Content.Components
         [SerializeField]
         public List<BindPair> bindPairs = new List<BindPair>();
 
-        private bool enableDebug = false;
+        public bool enableAutoBinding = false;
+        public List<BindPair> autoBindPairs = new List<BindPair>();
 
-        public void SetTransforms( BindPair bindPair )
-        {
-            Transform child1 = null;
-            Transform child2 = null;
-
-            var selfComp = this.gameObject.GetComponent<ChildLocator>();
-            if ( selfComp )
-            {
-                child1 = selfComp.FindChild(bindPair.selfLocatorString);
-            }
-
-            ChildLocator tarComp = target.GetComponentInChildren<ChildLocator>();
-            if ( tarComp )
-            {
-                    child2 = tarComp.FindChild(bindPair.targetLocatorString);
-            }
-
-            if ( child1 != null ) 
-            {
-                bindPair.selfTransform = child1;
-                DebugPrint($"child1 found {child1}");
-            }
-            if ( child2 != null )
-            {
-                bindPair.targetTransform = child2;
-                DebugPrint($"child2 found {child2}");
-            }
-        }
-
-        public void SetTransforms()
+        public void AssignStringsToTransforms()
         {
             // Bind pairs to respective bones or attachments
             foreach (var pair in this.bindPairs)
             {
-                SetTransforms(pair);
+                Transform child1 = null;
+                Transform child2 = null;
+
+                var selfComp = this.gameObject.GetComponent<ChildLocator>();
+                if (selfComp)
+                {
+                    child1 = selfComp.FindChild(pair.selfLocatorString);
+                }
+
+                ChildLocator tarComp = target.GetComponentInChildren<ChildLocator>();
+                if (tarComp)
+                {
+                    child2 = tarComp.FindChild(pair.targetLocatorString);
+                }
+
+                if (child1 != null)
+                {
+                    pair.selfTransform = child1;
+                }
+                if (child2 != null)
+                {
+                    pair.targetTransform = child2;
+                }
             }
         }
 
@@ -92,7 +86,7 @@ namespace JhinMod.Content.Components
 
         public void BindPairs()
         {
-            this.SetTransforms();
+            this.AssignStringsToTransforms();
             // Bind pairs to respective bones or attachments
             foreach (var pair in this.bindPairs)
             {
@@ -104,13 +98,42 @@ namespace JhinMod.Content.Components
                     pair.selfTransform.localScale = pair.targetTransform.localScale;
                 }
             }
-        }
-
-        public void DebugPrint(string text)
-        {
-            if (enableDebug)
+            if ( enableAutoBinding )
             {
-                Log.Warning(text);
+                ChildLocator selfComp = gameObject.GetComponent<ChildLocator>();
+                ChildLocator tarComp = target.GetComponentInChildren<ChildLocator>();
+
+                var selfArmature = selfComp.FindChild("ArmatureRoot");
+                var targetArmature = tarComp.FindChild("ArmatureRoot");
+
+                if ( selfArmature && targetArmature )
+                {
+                    var targetBones = new Dictionary<string, Transform>();
+                    foreach (Transform bone in targetArmature.GetComponentsInChildren<Transform>())
+                    {
+                        targetBones.TryAdd(bone.name, bone);
+                    }
+
+                    var selfBones = selfArmature.GetComponentsInChildren<Transform>();
+                    foreach (Transform bone in selfBones)
+                    {
+                        foreach ( BindPair bindPair in bindPairs )
+                        {
+                            if (bindPair.selfTransform.name == bone.name) continue;
+                        }
+
+                        Transform targetBone;
+                        if ( !targetBones.TryGetValue(bone.name, out targetBone) )
+                        {
+                            continue;
+                        }
+
+                        bone.SetParent(targetBone);
+                        bone.position = targetBone.position;
+                        bone.rotation = targetBone.rotation;
+                        bone.localScale = targetBone.localScale;
+                    }
+                }
             }
         }
     }

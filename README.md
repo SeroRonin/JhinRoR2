@@ -127,14 +127,14 @@ Curtain Call is a primary skill override, like that of Railgunner's scope. For 1
 | Blood Moon 		| <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" /> 	| <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" /> 	| <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> |
 | SKT T1  	 		| <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" /> 	| <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" />	| <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> |
 | Project    		| <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" /> 	| <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" /> 	| <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" /> |
-| Dark Cosmic		| <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" />[^legendary] | <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> 		| <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> |
+| Dark Cosmic		| <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" />[^legendary] | <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> 	| <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> |
 | Shan Hai Scrolls 	| <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" /> 	| <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" />	| <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> |
 | DWG 				| <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" /> 	| <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" /> 	| <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> |
 | Empyrean			| <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" /> 	| <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" /> 	| <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> |
 | Soul Fighter		| <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" />  | <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" />	| <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> |
-| Mythmaker		    | <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" />[^legendary] | <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> 		| <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> |
-
-Dark Cosmic as a skin is not possible as far as I am aware, at least not with the setup I have right now. If I get curious, I may look into it.
+| Mythmaker		    | <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" />[^legendary] | <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> 	| <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> |
+| Arcana            | <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" /> 	| <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" />  | <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> |
+Dark Cosmic and Mythmaker are not possible with the default skin setup. If I get curious, I may look into a custom setup to allow unique animations on skins but at the moment that is too much effort.
 
 ---
 
@@ -149,8 +149,7 @@ Dark Cosmic as a skin is not possible as far as I am aware, at least not with th
 
 ## Known Issues
 > Bugs can be reported under Github Issues, or through my Discord: [https://discord.gg/RSs2kA7yRu](https://discord.gg/RSs2kA7yRu)
-* **[Skill]** Ult applies execute damage as an additional instance of damage, which may have unintended effects with on-damage effects
-* **[General]** The mod currently has some major issues with multiplayer (confirmed issue with crossplay on, unknown with crossplay off), affecting the core game. I am looking into a fix but at the moment you need to disable this mod whenever you play multiplayer.
+* **[General]** Last I checked, the mod had some major issues with multiplayer. I am unsure if this is currently the case though, I do not have the means to properly test it.
 
 ## To Do
 * Better Movespeed Buff Icon

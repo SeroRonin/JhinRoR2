@@ -414,6 +414,8 @@ MonoBehaviour:
     transform: {fileID: 7345439378947712317}
   - name: Shell4
     transform: {fileID: 2315244542452625533}
+  - name: ArmatureRoot
+    transform: {fileID: 7052917494728790068}
 --- !u!1 &900885512824132082
 GameObject:
   m_ObjectHideFlags: 0

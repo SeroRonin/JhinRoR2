@@ -3,6 +3,8 @@ using UnityEngine;
 using RoR2;
 using JhinMod.Content.Components;
 using JhinMod.Modules;
+using UnityEngine.XR;
+using BepInEx.Logging;
 
 namespace JhinMod.Content
 {
@@ -47,12 +49,19 @@ namespace JhinMod.Content
                 if (mapper.transform.name.Contains("emoteJhin"))
                 {
                     mapper.transform.parent.Find("JhinMeshWeapon").gameObject.SetActive(false);
+
                     var modelFx = mapper.transform.parent.GetComponent<CharacterModel>().body.GetComponent<JhinStateController>().modelFX;
-                    if ( modelFx )
+                    var locator = modelFx.GetComponent<ChildLocator>();
+                    Transform tempBoneAssignment;
+                    if (locator.TryFindChild("Barrel", out tempBoneAssignment))
                     {
-                        modelFx.GetComponent<ChildLocator>().FindChild("Barrel").localScale = new Vector3( 0, 0, 0 );
-                        modelFx.GetComponent<ChildLocator>().FindChild("Pistol").localScale = new Vector3( 0, 0, 0 );
+                        tempBoneAssignment.localScale = Vector3.zero;
                     }
+                    if (locator.TryFindChild("Pistol", out tempBoneAssignment))
+                    {
+                        tempBoneAssignment.localScale = Vector3.zero;
+                    }
+
                     foreach (var dynBone in dynBones)
                     {
                         dynBone.enabled = true;
@@ -64,12 +73,22 @@ namespace JhinMod.Content
                 if (mapper.transform.name.Contains("emoteJhin"))
                 {
                     mapper.transform.parent.Find("JhinMeshWeapon").gameObject.SetActive(true);
+
                     var modelFx = mapper.transform.parent.GetComponent<CharacterModel>().body.GetComponent<JhinStateController>().modelFX;
                     if (modelFx)
                     {
-                        modelFx.GetComponent<ChildLocator>().FindChild("Pistol").localScale = new Vector3( 1, 1, 1 );
-                        modelFx.GetComponent<ChildLocator>().FindChild("Barrel").localScale = new Vector3( 1, 1, 1 );
+                        var locator = modelFx.GetComponent<ChildLocator>();
+                        Transform tempBoneAssignment;
+                        if ( locator.TryFindChild("Barrel", out tempBoneAssignment) )
+                        {
+                            tempBoneAssignment.localScale = Vector3.one;
+                        }
+                        if (locator.TryFindChild("Pistol", out tempBoneAssignment))
+                        {
+                            tempBoneAssignment.localScale = Vector3.one;
+                        }
                     }
+
                     foreach (var dynBone in dynBones)
                     {
                         dynBone.enabled = false;

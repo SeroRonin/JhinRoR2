@@ -328,6 +328,7 @@ namespace JhinMod.Modules
                 case 6: return "DWGJhin";
                 case 7: return "EmpyreanJhin";
                 case 8: return "SoulFighterJhin";
+                case 9: return "ArcanaJhin";
                 default: return "Jhin";
             }
         }

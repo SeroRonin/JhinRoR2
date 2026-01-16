@@ -62,6 +62,7 @@ namespace JhinMod.Content.Components
                     modelFX = Instantiate(modelFXprefab, gameObject.transform); 
                     var bindPairComp = modelFX.GetComponent<BindPairLocator>();
                     bindPairComp.target = base.gameObject.GetComponent<ModelLocator>()?.modelTransform.gameObject;
+                    bindPairComp.enableAutoBinding = true;
                     bindPairComp.BindPairs();
                 }
             }

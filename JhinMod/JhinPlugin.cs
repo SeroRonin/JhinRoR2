@@ -40,7 +40,7 @@ namespace JhinMod
     {
         public const string MODUID = "com.seroronin.JhinMod";
         public const string MODNAME = "JhinMod";
-        public const string MODVERSION = "1.4.3";
+        public const string MODVERSION = "1.5.0";
 
         public const string DEVELOPER_PREFIX = "SERORONIN";
 
@@ -64,7 +64,6 @@ namespace JhinMod
             }
 
             CustomEmotesActive = BepInEx.Bootstrap.Chainloader.PluginInfos.ContainsKey("com.weliveinasociety.CustomEmotesAPI");
-            Log.Warning( CustomEmotesActive ? "Emotes active" : "Emotes inactive" );
 
             Modules.States.RegisterStates(); // register states for networking
             Modules.Buffs.RegisterBuffs(); // add and register custom buffs/debuffs

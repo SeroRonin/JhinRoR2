@@ -42,11 +42,21 @@ namespace JhinMod.Modules
         internal static GameObject projectGrenadeImpactKillEffect;
         internal static GameObject projectUltModelEffect;
 
+        //Shan Hai
+        internal static GameObject shanHaiModelEffect;
+        internal static GameObject shanHaiUltModelEffect;
+
         //DWG
         internal static GameObject DWGUltModelEffect;
 
+        //Empyrean
+        internal static GameObject empyreanModelEffect;
+
         //Soul Fighter
-        internal static GameObject SoulFighterModelEffect;
+        internal static GameObject soulFighterModelEffect;
+
+        //Arcana
+        internal static GameObject arcanaModelEffect;
 
         //Dynamic VFX Prefab Tables
         public static Dictionary<string, GameObject> vfxPrefabs = new Dictionary<string, GameObject>{};
@@ -142,6 +152,12 @@ namespace JhinMod.Modules
                 manifestResourceStream2.Read(array, 0, array.Length);
                 SoundAPI.SoundBanks.Add(array);
             }
+            using (Stream manifestResourceStream2 = Assembly.GetExecutingAssembly().GetManifestResourceStream($"{csProjName}.SoundBanks.ArcanaJhinBank.bnk"))
+            {
+                byte[] array = new byte[manifestResourceStream2.Length];
+                manifestResourceStream2.Read(array, 0, array.Length);
+                SoundAPI.SoundBanks.Add(array);
+            }
         }
 
         internal static void PopulateAssets()
@@ -220,22 +236,42 @@ namespace JhinMod.Modules
             projectUltBPL.AddBindPair("Root", "Barrel");
             vfxPrefabs.Add("ProjectJhin_UltModelFX", projectUltModelEffect);
 
+
+            //ShanHai
+            BindPairLocator ShanHaiScrollingBPL;
+            shanHaiModelEffect = Asset.CreateBindPairEffect("Jhin_ShanHai_ScrollingFX", out ShanHaiScrollingBPL);
+            ShanHaiScrollingBPL.enableAutoBinding = true;
+            vfxPrefabs.Add("ShanHaiJhin_ModelFX", shanHaiModelEffect);
+
             //DWG
-            BindPairLocator dwgUltBPL;
-            DWGUltModelEffect = Asset.CreateBindPairEffect("Jhin_DWG_UltModelFX", out dwgUltBPL);
-            dwgUltBPL.AddBindPair("Root", "Spine2");
+            BindPairLocator DWGUltBPL;
+            DWGUltModelEffect = Asset.CreateBindPairEffect("Jhin_DWG_UltModelFX", out DWGUltBPL);
+            DWGUltBPL.enableAutoBinding = true;
             vfxPrefabs.Add("DWGJhin_UltModelFX", DWGUltModelEffect);
+
+            //Empyrean
+            BindPairLocator EmpyreanScrollingBPL;
+            empyreanModelEffect = Asset.CreateBindPairEffect("Jhin_Empyrean_CapeFX", out EmpyreanScrollingBPL);
+            EmpyreanScrollingBPL.enableAutoBinding = true;
+            vfxPrefabs.Add("EmpyreanJhin_ModelFX", empyreanModelEffect);
 
             //Soul Fighter
             BindPairLocator SoulFighterFlamesBPL;
-            SoulFighterModelEffect = CreateBindPairEffect("Jhin_SoulFighter_FlamesVFX", out SoulFighterFlamesBPL);
-            string[] testList = { "Barrel", "Pistol", "ClavicleR", "ShoulderR", "ElbowR", "Shell1", "Shell2", "Shell3", "Shell4" };
-            SoulFighterFlamesBPL.AddBindPairs( testList );
-            vfxPrefabs.Add("SoulFighterJhin_ModelFX", SoulFighterModelEffect);
+            soulFighterModelEffect = CreateBindPairEffect("Jhin_SoulFighter_FlamesFX", out SoulFighterFlamesBPL);
+            SoulFighterFlamesBPL.enableAutoBinding = true;
+            vfxPrefabs.Add("SoulFighterJhin_ModelFX", soulFighterModelEffect);
+
+
+            //Arcana
+            BindPairLocator ArcanaScrollingBPL;
+            arcanaModelEffect = CreateBindPairEffect("Jhin_Arcana_ScrollingFX", out ArcanaScrollingBPL);
+            ArcanaScrollingBPL.enableAutoBinding = true;
+            vfxPrefabs.Add("ArcanaJhin_ModelFX", arcanaModelEffect);
+            
 
             //Henry Leftover
-            swordSwingEffect = Asset.LoadEffect("JhinSwordSwingEffect", true);
-            swordHitImpactEffect = Asset.LoadEffect("ImpactJhinSlash");
+            //swordSwingEffect = Asset.LoadEffect("JhinSwordSwingEffect", true);
+            //swordHitImpactEffect = Asset.LoadEffect("ImpactJhinSlash");
         }
 
         private static GameObject CreateBindPairEffect( string effectName, out BindPairLocator bindPairLocator )

@@ -141,13 +141,15 @@ namespace JhinMod.Content.Projectiles
                     }
                     else
                     {
-                        Helpers.PlaySound("QHitLast", attacker, target ? target.gameObject : fakeTarget, fallback: "QHit");
+                        Helpers.PlaySound("QHit", attacker, target ? target.gameObject : fakeTarget);
+                        Helpers.PlaySound("QHitLast", attacker, target ? target.gameObject : fakeTarget);
                     }
                 }
             }
             else if (bouncesRemaining == 0)
             {
-                Helpers.PlaySound("QHitLast", attacker, target ? target.gameObject : fakeTarget, fallback: "QHit");
+                Helpers.PlaySound("QHit", attacker, target ? target.gameObject : fakeTarget);
+                Helpers.PlaySound("QHitLast", attacker, target ? target.gameObject : fakeTarget);
             }
 
             if (fakeTarget)

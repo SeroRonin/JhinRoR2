@@ -1,0 +1,11 @@
+fileFormatVersion: 2
+guid: 4b200bca43f1d5e4d81b3184c8fe6293
+ShaderImporter:
+  externalObjects: {}
+  defaultTextures:
+  - _ScrollTexture: {fileID: 2800000, guid: 35724f36254d945468d2e8110ff99aea, type: 3}
+  nonModifiableTextures: []
+  preprocessorOverride: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
