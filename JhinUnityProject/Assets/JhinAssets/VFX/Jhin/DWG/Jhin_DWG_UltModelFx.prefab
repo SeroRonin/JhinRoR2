@@ -65,7 +65,7 @@ PrefabInstance:
     - target: {fileID: 919132149155446097, guid: c1a40588fc8014641ab7d6bb9edfaada,
         type: 3}
       propertyPath: m_Name
-      value: Jhin_DWG_UltModelFx
+      value: JhinRoR2_DWGUltVFX
       objectReference: {fileID: 0}
     - target: {fileID: 8554646854628708984, guid: c1a40588fc8014641ab7d6bb9edfaada,
         type: 3}

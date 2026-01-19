@@ -55,6 +55,8 @@ namespace JhinMod.Modules
         public static ConfigEntry<float> specialCD;
         public static ConfigEntry<float> specialDamageCoefficient;
         public static ConfigEntry<float> specialExecutePercentage;
+        public static ConfigEntry<float> specialDuration;
+        public static ConfigEntry<float> specialCDRefund;
 
         public static ConfigEntry<SkinOptions> sfxOverride;
         public static ConfigEntry<SkinOptions> vfxOverride;
@@ -197,6 +199,16 @@ namespace JhinMod.Modules
                 new ConfigDefinition("Skills", "Curtain Call: Execute Damage Coefficient"), 
                 3f, 
                 new ConfigDescription(CreateOptionDesc("The percentage of damage to add for each percent of missing health used by Curtain Call's Execute mechanic", 3f)));
+
+            specialDuration = JhinPlugin.instance.Config.Bind<float>(
+                new ConfigDefinition("Skills", "Curtain Call: Duration"),
+                10f,
+                new ConfigDescription(CreateOptionDesc("How long Curtain Call lasts before timing out", 10f)));
+
+            specialCDRefund = JhinPlugin.instance.Config.Bind<float>(
+                new ConfigDefinition("Skills", "Curtain Call: Max Cooldown Refund"),
+                0.6f,
+                new ConfigDescription(CreateOptionDesc("The total amount of possible cooldown reduction given for shots remaining when Curtain Call ends", 0.6f)));
             #endregion
 
             //Other
@@ -299,6 +311,8 @@ namespace JhinMod.Modules
             CreateOptionEntry(specialCD, restartRequired: true);
             CreateOptionEntry(specialDamageCoefficient, restartRequired: true);
             CreateOptionEntry(specialExecutePercentage, restartRequired: true);
+            CreateOptionEntry(specialDuration, restartRequired: true);
+            CreateOptionEntry(specialCDRefund, restartRequired: true, max: 10f, increment: 0.1f);
 
 
             CreateOptionEntry(sfxOverride);

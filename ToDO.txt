@@ -1,8 +1,9 @@
+Finish Update
+
 Implement Ult Rocketjumping
 Implement remaining Ult VFX models ( SKTT1 Wings )
 Implement Dynamic SFX for bullet hits, W hits, and Ult projectile (travel and explosion)
-Implement remaining Character/Skin VFX models and materials (ShanHai cloak, Empyrean RGB)
-- Modifications to base hopoo shader? ShanHai cloak would probably need it
+
 Brainstorm on how to make Deadly Flourish better
 - Idea: Passes through small enemies, stops on large ones. More damage to balance out
 - Experiment: Moving while casting Deadly Flourish

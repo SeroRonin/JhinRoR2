@@ -25,12 +25,12 @@ namespace JhinMod.SkillStates
         private float fireTime;
         private bool hasFired;
         private string muzzleString;
-        private JhinStateController jhinStateController;
+        private JhinStateManager jhinStateController;
         public override void OnEnter()
         {
             base.OnEnter();
 
-            this.jhinStateController = GetComponent<JhinStateController>();
+            this.jhinStateController = GetComponent<JhinStateManager>();
             this.jhinStateController.isAttacking = false;
 
             if (jhinStateController.ammoCount != 0)

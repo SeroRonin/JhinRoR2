@@ -16,29 +16,37 @@ namespace JhinMod.Content.SkillDefs
         {
             return new InstanceData
             {
-                jhinAmmoComponent = skillSlot.GetComponent<JhinStateController>()
+                jhinManager = skillSlot.GetComponent<JhinStateManager>()
             };
         }
 
         private static bool HasAmmo([NotNull] GenericSkill skillSlot)
         {
-            JhinStateController jhinAmmoComponent = ((InstanceData)skillSlot.skillInstanceData).jhinAmmoComponent;
-            return jhinAmmoComponent.ammoCount != 0;
+            JhinStateManager jhinManager = ((InstanceData)skillSlot.skillInstanceData).jhinManager;
+            return jhinManager.ammoCount != 0;
+        }
+
+        private static bool SpecialLockout([NotNull] GenericSkill skillSlot)
+        {
+            JhinStateManager jhinManager = ((InstanceData)skillSlot.skillInstanceData).jhinManager;
+
+            var check = JhinStateManager.SpecialState.Exiting.HasFlag(jhinManager.specialState);
+            return check;
         }
 
         public override bool CanExecute([NotNull] GenericSkill skillSlot)
         {
-            return HasAmmo(skillSlot) && base.CanExecute(skillSlot);
+            return HasAmmo(skillSlot) && !SpecialLockout(skillSlot) && base.CanExecute(skillSlot);
         }
 
         public override bool IsReady([NotNull] GenericSkill skillSlot)
         {
-            return base.IsReady(skillSlot) && HasAmmo(skillSlot);
+            return HasAmmo(skillSlot) && !SpecialLockout(skillSlot) && base.IsReady(skillSlot);
         }
 
         protected class InstanceData : BaseSkillInstanceData
         {
-            public JhinStateController jhinAmmoComponent;
+            public JhinStateManager jhinManager;
         }
     }
 }

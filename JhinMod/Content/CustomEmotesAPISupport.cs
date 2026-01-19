@@ -50,7 +50,7 @@ namespace JhinMod.Content
                 {
                     mapper.transform.parent.Find("JhinMeshWeapon").gameObject.SetActive(false);
 
-                    var modelFx = mapper.transform.parent.GetComponent<CharacterModel>().body.GetComponent<JhinStateController>().modelFX;
+                    var modelFx = mapper.transform.parent.GetComponent<CharacterModel>().body.GetComponent<JhinStateManager>().modelFX;
                     var locator = modelFx.GetComponent<ChildLocator>();
                     Transform tempBoneAssignment;
                     if (locator.TryFindChild("Barrel", out tempBoneAssignment))
@@ -74,7 +74,7 @@ namespace JhinMod.Content
                 {
                     mapper.transform.parent.Find("JhinMeshWeapon").gameObject.SetActive(true);
 
-                    var modelFx = mapper.transform.parent.GetComponent<CharacterModel>().body.GetComponent<JhinStateController>().modelFX;
+                    var modelFx = mapper.transform.parent.GetComponent<CharacterModel>().body.GetComponent<JhinStateManager>().modelFX;
                     if (modelFx)
                     {
                         var locator = modelFx.GetComponent<ChildLocator>();

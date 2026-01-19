@@ -37,7 +37,7 @@ namespace JhinMod.Modules
 
             Modules.Content.AddEntityState(typeof(JhinWeaponMainState));
             Modules.Content.AddEntityState(typeof(JhinWeaponPassiveCritReadyState));
-            Modules.Content.AddEntityState(typeof(JhinWeaponUltActiveState));
+            Modules.Content.AddEntityState(typeof(JhinWeaponSpecialActiveState));
         }
     }
 }

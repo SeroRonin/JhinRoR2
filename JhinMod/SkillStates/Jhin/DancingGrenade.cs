@@ -36,7 +36,7 @@ namespace JhinMod.SkillStates
         private Transform modelTransform;
         private JhinTracker tracker;
         private ChildLocator childLocator;
-        private JhinStateController jhinStateController;
+        private JhinStateManager jhinStateController;
 
         private bool hasTriedToFire;
         private bool hasFired;
@@ -53,7 +53,7 @@ namespace JhinMod.SkillStates
             this.modelTransform = base.GetModelTransform();
             this.tracker = base.GetComponent<JhinTracker>();
             this.childLocator = this.modelTransform.GetComponent<ChildLocator>();
-            this.jhinStateController = GetComponent<JhinStateController>();
+            this.jhinStateController = GetComponent<JhinStateManager>();
 
             this.jhinStateController.isAttacking = false;
 

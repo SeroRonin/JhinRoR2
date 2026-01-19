@@ -9,9 +9,14 @@ Still haven't looked into multiplayer issues but I just don't have the time for 
 * **[Addition]** Added Skin: Arcana Jhin (including SFX)
 * **[Addition]** Added Skin/Model FX for the following skins: Empyrean (Scrolling cape), Shan Hai Scrolls (Scrolling clouds on front of cloak), and Arcana (Scrolling Sigils)
 * **[Addition]** Added item display rules for some *__Seekers of the Storm__* and *__Alloyed Collective__* items
+* **[Buff]** Curtain Call now refunds cooldown for the amount of shots left, up to 60% (Configurable)
 * **[Bugfix]** Fixed an issue where SFX was not obeying the ingame setting for SFX volume
-* **[Bugfix]** Fixed an issue where you could fire the first shot of Jhin's next special during the exit animation
-* **[Bugfix]** Added proper code to handle execute damage on ult, changing the damage from two separated instances into one (`base damage` `execute damage` to `base damage + execute damage`)
+* **[Bugfix]** Fixed an issue where ult model FX would only animate once
+* **[Bugfix]** Overhauled Curtain Call state machine logic to reduce edgecase bugs, specifically during state transitions
+* **[Bugfix]** Added proper code to handle execute damage on Curtain Call, changing the damage from two separated instances into one (`base damage` `execute damage` to `base damage + execute damage`)
+> These changes include a non-substantial code refactor to multiple systems, to target existing edge cases. If any new issues arise, please let me know!
+
+CONFIG CHANGE: Delete your config to get new options and updated values!
 
 ## 1.4.3
 #### *General*

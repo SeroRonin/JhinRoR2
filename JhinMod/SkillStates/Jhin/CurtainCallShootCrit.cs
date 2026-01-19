@@ -1,14 +1,6 @@
-﻿using EntityStates;
-using RoR2;
-using RoR2.Projectile;
-using UnityEngine;
-using static UnityEngine.UI.GridLayoutGroup;
-using UnityEngine.UIElements;
-using UnityEngine.Networking;
+﻿using JhinMod.Content.Components;
 using JhinMod.Modules;
 using R2API.Utils;
-using UnityEngine.AddressableAssets;
-using R2API;
 
 namespace JhinMod.SkillStates
 {
@@ -18,10 +10,12 @@ namespace JhinMod.SkillStates
         {
             return true;
         }
-        public override void OnExit()
+        public override void OnEnter()
         {
-            this.jhinStateController.ultHasFiredLastShot = true;
-            base.OnExit();
+            base.OnEnter();
+            var specialStateManager = Helpers.GetEntityStateMachine(base.gameObject, "WeaponMode").state as JhinWeaponSpecialActiveState;
+            specialStateManager.duration = specialStateManager.fixedAge + specialStateManager.exitDuration + 1f; //0.25 is curtain call shoot animation duration
+            jhinManager.specialState = JhinStateManager.SpecialState.ExitStarted;
         }
     }
 }

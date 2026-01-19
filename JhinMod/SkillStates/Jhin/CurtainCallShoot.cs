@@ -17,7 +17,7 @@ namespace JhinMod.SkillStates
     {
         public static float damageCoefficient = Config.specialDamageCoefficient.Value;
         public static float procCoefficient = 1f;
-        public static float baseDuration = 0.6f;
+        public static float baseDuration = 0.5f;
         public static float force = 800f;
         public static float recoil = 3f;
         public static float range = 256f;
@@ -29,12 +29,12 @@ namespace JhinMod.SkillStates
         private bool hasFired;
         private string muzzleString;
 
-        public JhinStateController jhinStateController;
+        public JhinStateManager jhinManager;
 
         public override void OnEnter()
         {
             base.OnEnter();
-            this.jhinStateController = this.GetComponent<JhinStateController>();
+            this.jhinManager = this.GetComponent<JhinStateManager>();
             this.duration = CurtainCallShoot.baseDuration / this.attackSpeedStat;
             this.fireTime = 0.2f * this.duration;
             base.characterBody.SetAimTimer(2f);
@@ -43,9 +43,9 @@ namespace JhinMod.SkillStates
             Helpers.PlaySound("UltLoadShot", base.gameObject);
             //Util.PlaySound("Play_Seroronin_Jhin_UltLoadShot", base.gameObject);
 
-            if (jhinStateController.ultFX != null)
+            if (jhinManager.ultFX != null)
             {
-                Animator ultAnimator = jhinStateController.ultFX.GetComponent<Animator>();
+                Animator ultAnimator = jhinManager.ultFX.GetComponent<Animator>();
                 if (ultAnimator)
                 {
                     EntityState.PlayAnimationOnAnimator( ultAnimator, "Base Layer", "Fire");
@@ -100,7 +100,7 @@ namespace JhinMod.SkillStates
                     ProjectileManager.instance.FireProjectile( fireProjectileInfo );
                 }
 
-                jhinStateController.TakeAmmo(1);
+                jhinManager.TakeAmmo(1);
             }
         }
 

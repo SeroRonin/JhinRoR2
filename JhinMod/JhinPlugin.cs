@@ -1,11 +1,11 @@
 ﻿using BepInEx;
 using JhinMod.Content.UI;
 using JhinMod.Modules.Survivors;
-using JhinMod.SkillStates;
 using R2API;
 using R2API.Utils;
 using RoR2;
 using System;
+using System.Linq;
 using System.Collections.Generic;
 using System.Security;
 using System.Security.Permissions;
@@ -13,9 +13,6 @@ using UnityEngine;
 using UnityEngine.Networking;
 using JhinMod.Content.Components;
 using JhinMod.Modules;
-using Mono.Cecil.Cil;
-using MonoMod.Cil;
-using System.Security.Cryptography;
 
 [module: UnverifiableCode]
 [assembly: SecurityPermission(SecurityAction.RequestMinimum, SkipVerification = true)]
@@ -263,7 +260,7 @@ namespace JhinMod
                     var atkSpdBonus = Mathf.Max(premodAtkSpd - atkSpdLocked, 0);
                     var damBonus = CalculateDamageBonus(premodDam, atkSpdBonus, atkSpdLocked);
 
-                    var jhinStateController = self.GetComponent<JhinStateController>();
+                    var jhinStateController = self.GetComponent<JhinStateManager>();
                     if (jhinStateController)
                     {
                         jhinStateController.preModAtkSpeed = premodAtkSpd;
@@ -448,7 +445,7 @@ namespace JhinMod
 
             if (self is EntityStates.GlobalSkills.LunarNeedle.ChargeLunarSecondary)
             {
-                var ammoComponent = self.GetComponent<JhinStateController>();
+                var ammoComponent = self.GetComponent<JhinStateManager>();
                 if ( ammoComponent )
                 {
                     ammoComponent.PauseReload();
@@ -461,7 +458,7 @@ namespace JhinMod
 
             if (self is EntityStates.GlobalSkills.LunarNeedle.ChargeLunarSecondary)
             {
-                var ammoComponent = self.GetComponent<JhinStateController>();
+                var ammoComponent = self.GetComponent<JhinStateManager>();
                 if ( ammoComponent )
                 {
                     ammoComponent.StopReload();
@@ -471,7 +468,7 @@ namespace JhinMod
 
         private void Shadowfade_OnEnter(On.EntityStates.GhostUtilitySkillState.orig_OnEnter orig, EntityStates.GhostUtilitySkillState self)
         {
-            var ammoComponent = self.GetComponent<JhinStateController>();
+            var ammoComponent = self.GetComponent<JhinStateManager>();
             if ( ammoComponent != null )
             {
                 if ( ammoComponent.ammoCount != 0 )
@@ -494,7 +491,7 @@ namespace JhinMod
         }
         private void Shadowfade_OnExit(On.EntityStates.GhostUtilitySkillState.orig_OnExit orig, EntityStates.GhostUtilitySkillState self)
         {
-            var ammoComponent = self.GetComponent<JhinStateController>();
+            var ammoComponent = self.GetComponent<JhinStateManager>();
             if ( ammoComponent != null )
             {
                 if ( ammoComponent.ammoCount != 0)
@@ -518,7 +515,7 @@ namespace JhinMod
 
         private void Ruin_OnEnter(On.EntityStates.GlobalSkills.LunarDetonator.Detonate.orig_OnEnter orig, EntityStates.GlobalSkills.LunarDetonator.Detonate self)
         {
-            var ammoComponent = self.GetComponent<JhinStateController>();
+            var ammoComponent = self.GetComponent<JhinStateManager>();
             if ( ammoComponent != null && ammoComponent.ammoCount != 0 )
             {
                 ammoComponent.StopReload();
@@ -531,7 +528,7 @@ namespace JhinMod
         {
             orig(self);
 
-            var ammoComponent = self.GetComponent<JhinStateController>();
+            var ammoComponent = self.GetComponent<JhinStateManager>();
             if ( ammoComponent )
             {
                 ammoComponent.PauseReload();
@@ -539,7 +536,7 @@ namespace JhinMod
         }
         public void FrozenState_OnExit(On.EntityStates.FrozenState.orig_OnExit orig, EntityStates.FrozenState self)
         {
-            var ammoComponent = self.GetComponent<JhinStateController>();
+            var ammoComponent = self.GetComponent<JhinStateManager>();
             if ( ammoComponent )
             {
                 ammoComponent.StopReload();
@@ -589,20 +586,20 @@ namespace JhinMod
         {
             if (obj && obj.targetBodyObject && ammoUI)
             {
-                var ammoComponent = obj.targetBodyObject.GetComponent<JhinStateController>();
+                var ammoComponent = obj.targetBodyObject.GetComponent<JhinStateManager>();
                 var skillLocator = obj.targetBodyObject.GetComponent<SkillLocator>();
                 var ultActiveStateMachine = Helpers.GetEntityStateMachine(obj.targetBodyObject, "WeaponMode");
                 if (ammoComponent)
                 {
                     ammoUI.gameObject.SetActive(true);
-                    ammoUI.ammoComponent = ammoComponent;
+                    ammoUI.jhinManager = ammoComponent;
                     ammoUI.skillLocator = skillLocator;
                     ammoUI.ultActiveStateMachine = ultActiveStateMachine;
                 }
                 else
                 {
                     ammoUI.gameObject.SetActive(false);
-                    ammoUI.ammoComponent = null;
+                    ammoUI.jhinManager = null;
                     ammoUI.skillLocator = null;
                     ammoUI.ultActiveStateMachine = null;
                 }

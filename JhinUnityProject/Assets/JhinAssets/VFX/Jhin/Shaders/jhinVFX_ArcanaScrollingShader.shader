@@ -126,7 +126,7 @@ Shader "SeroRonin/VFX/jhinVFX_ArcanaScrollingShader"
 }
 /*ASEBEGIN
 Version=18935
-985;73;973;911;299.8948;498.0714;1.3;True;False
+870;73;1088;911;593.6947;526.6711;1.3;True;False
 Node;AmplifyShaderEditor.TexturePropertyNode;8;-512,0;Inherit;True;Property;_Texture0;Texture 0;0;0;Create;True;0;0;0;False;0;False;a4a897bc7995af94da4adb0195430b66;a4a897bc7995af94da4adb0195430b66;False;white;Auto;Texture2D;-1;0;2;SAMPLER2D;0;SAMPLERSTATE;1
 Node;AmplifyShaderEditor.Vector2Node;242;-256,256;Inherit;False;InstancedProperty;_ScrollSpeed;Scroll Speed;1;0;Create;True;0;0;0;True;0;False;0,0;0,0.1;0;3;FLOAT2;0;FLOAT;1;FLOAT;2
 Node;AmplifyShaderEditor.TextureCoordinatesNode;232;-256,128;Inherit;False;0;-1;2;3;2;SAMPLER2D;;False;0;FLOAT2;1,1;False;1;FLOAT2;0,0;False;5;FLOAT2;0;FLOAT;1;FLOAT;2;FLOAT;3;FLOAT;4
@@ -143,4 +143,4 @@ WireConnection;235;1;231;0
 WireConnection;0;0;235;0
 WireConnection;0;9;235;3
 ASEEND*/
-//CHKSM=85B5326526FFB16ADF60B7627E747AE546C76C0E
+//CHKSM=886545DB79534D7A66E5F76946D94642CAFCB5C9

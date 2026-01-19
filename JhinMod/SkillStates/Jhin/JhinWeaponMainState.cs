@@ -7,7 +7,7 @@ using UnityEngine.Networking;
 using UnityEngine;
 using JhinMod.Modules;
 
-namespace JhinMod.SkillStates.BaseStates
+namespace JhinMod.SkillStates
 {
     public class JhinWeaponMainState : BaseState
     {

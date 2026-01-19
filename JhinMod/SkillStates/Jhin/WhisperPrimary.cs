@@ -30,7 +30,7 @@ namespace JhinMod.SkillStates
         public static float range = 256f;
         public static GameObject tracerEffectPrefab = RoR2.LegacyResourcesAPI.Load<GameObject>("Prefabs/Effects/Tracers/TracerGoldGat");
 
-        private JhinStateController jhinStateController;
+        private JhinStateManager jhinManager;
         private float duration;
         private float durationAnimation; //Used to get the right animation speed
         private float fireTime;
@@ -41,10 +41,10 @@ namespace JhinMod.SkillStates
         public override void OnEnter()
         {
             base.OnEnter();
-            jhinStateController = base.GetComponent<JhinStateController>();
-            jhinStateController.timeSinceFire = 0f;
-            jhinStateController.isAttacking = true;
-            jhinStateController.ResetReload();
+            jhinManager = base.GetComponent<JhinStateManager>();
+            jhinManager.timeSinceFire = 0f;
+            jhinManager.isAttacking = true;
+            jhinManager.ResetReload();
 
             Helpers.StopSound("PassiveCritSpin", base.gameObject, skinName: "Jhin");
             Helpers.StopSound("PassiveCritMusic", base.gameObject, skinName: "Jhin");
@@ -52,7 +52,7 @@ namespace JhinMod.SkillStates
             base.characterBody.SetAimTimer(3f);
             
 
-            var shotIndex = this.jhinStateController.ammoMax - (this.jhinStateController.ammoCount - 1);
+            var shotIndex = JhinStateManager.ammoMax - (this.jhinManager.ammoCount - 1);
 
             this.durationAnimation = WhisperPrimary.baseDuration * (this.characterBody.baseAttackSpeed / this.characterBody.attackSpeed);
             this.duration = 1 / this.characterBody.attackSpeed;
@@ -76,7 +76,7 @@ namespace JhinMod.SkillStates
         }
         public void PlayFireAnimation()
         {
-            var shotIndex = this.jhinStateController.ammoMax - (this.jhinStateController.ammoCount - 1 );
+            var shotIndex = JhinStateManager.ammoMax - (this.jhinManager.ammoCount - 1 );
             var animatorComponent = this.GetModelAnimator();
 
             var mult = WhisperPrimary.baseDuration / this.durationAnimation;
@@ -122,7 +122,7 @@ namespace JhinMod.SkillStates
                 this.hasFired = true;
 
                 //If we only have the last shot, crit regardless
-                if (jhinStateController.ammoCount == 1)
+                if (jhinManager.ammoCount == 1)
                 {
                     isCrit = true;
                     var animatorComponent = this.GetModelAnimator();
@@ -145,8 +145,8 @@ namespace JhinMod.SkillStates
                     this.OnFireBulletAuthority(aimRay);
                 }
                 
-                jhinStateController.TakeAmmo(1);
-                jhinStateController.isAttacking = false;
+                jhinManager.TakeAmmo(1);
+                jhinManager.isAttacking = false;
             }
         }
 
@@ -187,7 +187,7 @@ namespace JhinMod.SkillStates
         public virtual float CalculateProcCoefficient()
         {
             var outProc = WhisperPrimary.procCoefficient;
-            var jhinStateController = this.GetComponent<JhinStateController>();
+            var jhinStateController = this.GetComponent<JhinStateManager>();
             var jhinCharacterBody = this.GetComponent<CharacterBody>();
 
             //These should always be present, but just in case
@@ -263,7 +263,7 @@ namespace JhinMod.SkillStates
 
         protected virtual void DoFireEffects()
         {
-            var shotIndex = this.jhinStateController.ammoMax - (this.jhinStateController.ammoCount - 1);
+            var shotIndex = JhinStateManager.ammoMax - (this.jhinManager.ammoCount - 1);
             var aimRay = base.GetAimRay();
             //if (shotIndex ==  4)
             //{
@@ -314,7 +314,7 @@ namespace JhinMod.SkillStates
                 R2API.DamageAPI.AddModdedDamageType(damageInfo, Modules.Buffs.JhinMarkDamage);
             }
 
-            var shotIndex = this.jhinStateController.ammoMax - (this.jhinStateController.ammoCount - 1);
+            var shotIndex = JhinStateManager.ammoMax - (this.jhinManager.ammoCount - 1);
             var targetHealthComponent = hitInfo.hitHurtBox ? hitInfo.hitHurtBox.healthComponent : null;
 
             if (targetHealthComponent && hitInfo.hitHurtBox.teamIndex != base.teamComponent.teamIndex)

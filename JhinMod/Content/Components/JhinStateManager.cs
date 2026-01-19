@@ -5,16 +5,19 @@ using EntityStates;
 using JhinMod.SkillStates;
 using JhinMod.SkillStates.BaseStates;
 using JhinMod.Modules;
+using System;
+using JhinMod.Content.SkillDefs;
+using RoR2.Skills;
 
 namespace JhinMod.Content.Components
 {
     [RequireComponent(typeof(CharacterBody))]
     [RequireComponent(typeof(InputBankTest))]
     [RequireComponent(typeof(TeamComponent))]
-    public class JhinStateController : NetworkBehaviour
+    public class JhinStateManager : NetworkBehaviour
     {
         public int ammoCount;     //How much ammo do we currently have?
-        public int ammoMax { get; private set; } = 4;  //How much ammo can we store? DON'T CHANGE, GAME IS NOT SET UP TO SUPPORT MORE
+        public static int ammoMax { get; private set; } = 4;  //How much ammo can we store? DON'T CHANGE, MOD IS NOT CURRENTLY SET UP TO SUPPORT MORE
 
         public float preModAtkSpeed = 0f;
 
@@ -32,9 +35,24 @@ namespace JhinMod.Content.Components
         public bool startedReload;
         public bool interrupted;
         public bool paused;
-        public bool isUlting;
-        public bool ultHasSetLastShot;
-        public bool ultHasFiredLastShot;
+
+        public SkillDef specialPrimaryOverrideSkillDef;
+        public SkillDef primaryOverrideCritSkillDef;
+        public SkillDef specialCancelSkillDef;
+        public SpecialState specialState = SpecialState.Inactive;
+
+        [Flags]
+        public enum SpecialState
+        {
+            Default = 0,
+            Inactive = 1 << 0,
+            Armed = 1 << 1,
+            LastShot = 1 << 2,
+            ExitStarted = 1 << 3,
+            ExitEffectStarted = 1 << 4,
+            Exiting = ExitStarted | ExitEffectStarted,
+            Active = Armed | LastShot | ExitStarted | ExitEffectStarted
+        }
 
         private EntityStateMachine jhinStateMachine;
         private Animator modelAnimator;
@@ -66,13 +84,86 @@ namespace JhinMod.Content.Components
                     bindPairComp.BindPairs();
                 }
             }
+
+
+            string prefix = JhinPlugin.DEVELOPER_PREFIX;
+            specialPrimaryOverrideSkillDef = Skills.CreateSkillDef<JhinAmmoSkillDef>(new SkillDefInfo
+            {
+                skillName = prefix + "_JHIN_BODY_SPECIAL_ULT_NAME",
+                skillNameToken = prefix + "_JHIN_BODY_SPECIAL_ULT_NAME",
+                skillDescriptionToken = prefix + "_JHIN_BODY_SPECIAL_ULT_SHOT_DESCRIPTION",
+                skillIcon = Asset.mainAssetBundle.LoadAsset<Sprite>("texSpecialShotIcon"),
+                activationState = new SerializableEntityStateType(typeof(CurtainCallShoot)),
+                activationStateMachineName = "Weapon",
+                baseMaxStock = 1,
+                baseRechargeInterval = Config.specialCD.Value,
+                beginSkillCooldownOnSkillEnd = false,
+                canceledFromSprinting = false,
+                forceSprintDuringState = false,
+                fullRestockOnAssign = true,
+                interruptPriority = InterruptPriority.Any,
+                resetCooldownTimerOnUse = false,
+                isCombatSkill = true,
+                mustKeyPress = true,
+                cancelSprintingOnActivation = true,
+                rechargeStock = 0,
+                requiredStock = 0,
+                stockToConsume = 0
+            });
+            primaryOverrideCritSkillDef = Skills.CreateSkillDef<JhinAmmoSkillDef>(new SkillDefInfo
+            {
+                skillName = prefix + "_JHIN_BODY_SPECIAL_ULT_NAME",
+                skillNameToken = prefix + "_JHIN_BODY_SPECIAL_ULT_NAME",
+                skillDescriptionToken = prefix + "_JHIN_BODY_SPECIAL_ULT_SHOT_CRIT_DESCRIPTION",
+                skillIcon = Asset.mainAssetBundle.LoadAsset<Sprite>("texSpecialShotCritIcon"),
+                activationState = new SerializableEntityStateType(typeof(CurtainCallShootCrit)),
+                activationStateMachineName = "Weapon",
+                baseMaxStock = 1,
+                baseRechargeInterval = Config.specialCD.Value,
+                beginSkillCooldownOnSkillEnd = false,
+                canceledFromSprinting = false,
+                forceSprintDuringState = false,
+                fullRestockOnAssign = true,
+                interruptPriority = InterruptPriority.Any,
+                resetCooldownTimerOnUse = false,
+                isCombatSkill = true,
+                mustKeyPress = true,
+                cancelSprintingOnActivation = true,
+                rechargeStock = 0,
+                requiredStock = 1,
+                stockToConsume = 1
+            });
+
+            specialCancelSkillDef = Skills.CreateSkillDef<JhinSpecialSkillDef>(new SkillDefInfo
+            {
+                skillName = prefix + "_JHIN_BODY_SPECIAL_ULT_NAME",
+                skillNameToken = prefix + "_JHIN_BODY_SPECIAL_ULT_NAME",
+                skillDescriptionToken = prefix + "_JHIN_BODY_SPECIAL_ULT_CANCEL_DESCRIPTION",
+                skillIcon = Asset.mainAssetBundle.LoadAsset<Sprite>("texSpecialCancelIcon"),
+                activationState = new SerializableEntityStateType(typeof(CurtainCallCancel)),
+                activationStateMachineName = "Slide",
+                baseMaxStock = 1,
+                baseRechargeInterval = Config.specialCD.Value,
+                beginSkillCooldownOnSkillEnd = false,
+                canceledFromSprinting = false,
+                forceSprintDuringState = false,
+                fullRestockOnAssign = true,
+                interruptPriority = InterruptPriority.PrioritySkill,
+                resetCooldownTimerOnUse = false,
+                isCombatSkill = true,
+                mustKeyPress = true,
+                cancelSprintingOnActivation = false,
+                rechargeStock = 0,
+                requiredStock = 1,
+                stockToConsume = 1
+            });
         }
 
         private void FixedUpdate()
         {
             UpdateTimers();
 
-            if (!isUlting)
+            if (!SpecialState.Active.HasFlag(specialState))
             {
                 //Start reload from empty criteria
                 if (!startedReload )
@@ -210,15 +301,6 @@ namespace JhinMod.Content.Components
             if (ammo > ammoCount) return false;
             return true;
         }
-
-        public void ResetUlt()
-        {
-            ultHasSetLastShot = false;
-            ultHasFiredLastShot = false;
-            StopReload( true );
-            Reload( true );
-        }
-
 
         public override bool OnSerialize(NetworkWriter writer, bool forceAll)
         {

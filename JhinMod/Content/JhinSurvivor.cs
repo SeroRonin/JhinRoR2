@@ -7,8 +7,8 @@ using EntityStates;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using JhinMod.SkillStates.BaseStates;
 using JhinMod.Content.SkillDefs;
+using JhinMod.SkillStates;
 
 namespace JhinMod.Modules.Survivors
 {
@@ -93,7 +93,7 @@ namespace JhinMod.Modules.Survivors
 
             //Create + add custom components
             this.bodyPrefab.AddComponent<JhinTracker>();
-            this.bodyPrefab.AddComponent<JhinStateController>();
+            this.bodyPrefab.AddComponent<JhinStateManager>();
             var ultStateMachine = this.bodyPrefab.AddComponent<EntityStateMachine>();
             ultStateMachine.customName = "WeaponMode";
             ultStateMachine.mainStateType = new SerializableEntityStateType(typeof(JhinWeaponMainState));
@@ -226,7 +226,7 @@ namespace JhinMod.Modules.Survivors
             #endregion
 
             #region Special
-            SkillDef specialSkillDef = Modules.Skills.CreateSkillDef<JhinUltSkillDef>(new SkillDefInfo
+            SkillDef specialSkillDef = Modules.Skills.CreateSkillDef<JhinSpecialSkillDef>(new SkillDefInfo
             {
                 skillName = JHIN_PREFIX + "SPECIAL_ULT_NAME",
                 skillNameToken = JHIN_PREFIX + "SPECIAL_ULT_NAME",

@@ -9,21 +9,21 @@ using JhinMod.Modules;
 using R2API.Utils;
 using JhinMod.Content.SkillDefs;
 
-namespace JhinMod.SkillStates.BaseStates
+namespace JhinMod.SkillStates
 {
     public class JhinWeaponPassiveCritReadyState : BaseState
     {
 
         [SerializeField]
         public SkillDef primaryOverrideSkillDef;
-        protected JhinStateController jhinStateController;
+        protected JhinStateManager jhinStateController;
         protected Animator animatorComponent;
 
         public override void OnEnter()
         {
             base.OnEnter();
-            this.jhinStateController = base.GetComponent<JhinStateController>();
-            this.animatorComponent = base.GetModelAnimator();
+            jhinStateController = GetComponent<JhinStateManager>();
+            animatorComponent = GetModelAnimator();
 
             string prefix = JhinPlugin.DEVELOPER_PREFIX + "_JHIN_BODY_";
             /*
@@ -34,17 +34,17 @@ namespace JhinMod.SkillStates.BaseStates
                                                                                       "Weapon",
                                                                                       true));
             */
-            primaryOverrideSkillDef = Modules.Skills.CreateSkillDef<JhinAmmoSkillDef>(new SkillDefInfo
+            primaryOverrideSkillDef = Skills.CreateSkillDef<JhinAmmoSkillDef>(new SkillDefInfo
             {
                 skillName = prefix + "PRIMARY_WHISPER_NAME",
                 skillNameToken = prefix + "PRIMARY_WHISPER_NAME",
                 skillDescriptionToken = prefix + "PRIMARY_WHISPER_CRIT_DESCRIPTION",
-                skillIcon = Modules.Asset.mainAssetBundle.LoadAsset<Sprite>("texPrimaryCritIcon"),
+                skillIcon = Asset.mainAssetBundle.LoadAsset<Sprite>("texPrimaryCritIcon"),
 
-                activationState = new EntityStates.SerializableEntityStateType(typeof(SkillStates.WhisperPrimary)),
+                activationState = new SerializableEntityStateType(typeof(WhisperPrimary)),
                 activationStateMachineName = "Weapon",
 
-                interruptPriority = EntityStates.InterruptPriority.Any,
+                interruptPriority = InterruptPriority.Any,
                 isCombatSkill = true,
                 baseRechargeInterval = 0,
 
@@ -56,8 +56,8 @@ namespace JhinMod.SkillStates.BaseStates
                 keywordTokens = new string[] { "KEYWORD_AGILE", "KEYWORD_EXECUTING" }
             });
 
-            Helpers.PlaySound("PassiveCritSpin", base.gameObject);
-            Helpers.PlaySound("PassiveCritMusic", base.gameObject);
+            Helpers.PlaySound("PassiveCritSpin", gameObject);
+            Helpers.PlaySound("PassiveCritMusic", gameObject);
 
             if (animatorComponent)
             {
@@ -66,26 +66,26 @@ namespace JhinMod.SkillStates.BaseStates
             }
 
 
-            if (base.isAuthority && base.skillLocator)
+            if (isAuthority && skillLocator)
             {
-                base.skillLocator.primary.SetSkillOverride(this, primaryOverrideSkillDef, GenericSkill.SkillOverridePriority.Upgrade);
+                skillLocator.primary.SetSkillOverride(this, primaryOverrideSkillDef, GenericSkill.SkillOverridePriority.Upgrade);
             }
         }
         public override void OnExit()
         {
-            Helpers.StopSound("PassiveCritSpin", base.gameObject);
-            Helpers.StopSound("PassiveCritMusic", base.gameObject);
+            Helpers.StopSound("PassiveCritSpin", gameObject);
+            Helpers.StopSound("PassiveCritMusic", gameObject);
 
             if (animatorComponent)
             {
-                var layerIndex = this.animatorComponent.GetLayerIndex("UpperBody Idle, Override");
+                var layerIndex = animatorComponent.GetLayerIndex("UpperBody Idle, Override");
                 animatorComponent.SetLayerWeight(layerIndex, 0f);
             }
 
 
-            if (base.isAuthority && base.skillLocator)
+            if (isAuthority && skillLocator)
             {
-                base.skillLocator.primary.UnsetSkillOverride(this, this.primaryOverrideSkillDef, GenericSkill.SkillOverridePriority.Upgrade);
+                skillLocator.primary.UnsetSkillOverride(this, primaryOverrideSkillDef, GenericSkill.SkillOverridePriority.Upgrade);
             }
             base.OnExit();
         }

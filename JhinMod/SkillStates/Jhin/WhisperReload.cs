@@ -9,14 +9,14 @@ namespace JhinMod.SkillStates
 {
     public class WhisperReload : BaseState
     {
-        private JhinStateController jhinStateController;
+        private JhinStateManager jhinStateController;
         public float duration;
         private bool hasReloaded;
 
         public override void OnEnter()
         {
             base.OnEnter();
-            this.jhinStateController = base.GetComponent<JhinStateController>();
+            this.jhinStateController = base.GetComponent<JhinStateManager>();
             this.duration = jhinStateController.reloadTime;
             var recentlyEmpty = this.jhinStateController.ammoCount == 0 && this.jhinStateController.timeSinceFire < 0.5f;
             base.PlayCrossfade("UpperBody, Override", recentlyEmpty ? "Reload_FromFireEmpty" : "Reload", "", this.duration, 0.2f);

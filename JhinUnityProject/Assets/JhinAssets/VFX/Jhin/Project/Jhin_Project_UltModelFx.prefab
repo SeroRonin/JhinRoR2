@@ -14448,8 +14448,8 @@ ParticleSystem:
           time: 0.9818001
           value: 0.8384568
           inSlope: Infinity
-          outSlope: Infinity
-          tangentMode: 1
+          outSlope: -45.705368
+          tangentMode: 65
           weightedMode: 0
           inWeight: 0.33333334
           outWeight: 0.33333334
@@ -24419,8 +24419,8 @@ ParticleSystem:
           time: 0.981378
           value: 0.8636364
           inSlope: Infinity
-          outSlope: Infinity
-          tangentMode: 1
+          outSlope: -46.021614
+          tangentMode: 65
           weightedMode: 0
           inWeight: 0.33333334
           outWeight: 0.33333334

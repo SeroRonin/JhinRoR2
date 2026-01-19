@@ -9,7 +9,6 @@ using R2API.Utils;
 using RoR2;
 using JhinMod.SkillStates;
 using JhinMod.Modules;
-using JhinMod.SkillStates.BaseStates;
 
 namespace JhinMod.Content.UI
 {
@@ -26,7 +25,7 @@ namespace JhinMod.Content.UI
         private Color critColor = new Color(1f, 0f, 0.4f);
         private Color critBGColor = new Color(0.5f, 0f, 0.2f);
 
-        public  JhinStateController ammoComponent { get; set; }
+        public  JhinStateManager jhinManager { get; set; }
         public EntityStateMachine ultActiveStateMachine { get; set; }
         public SkillLocator skillLocator { get; set; }
 
@@ -53,13 +52,13 @@ namespace JhinMod.Content.UI
 
         private void UpdateAmmoUI()
         {
-            if (this.ammoComponent)
+            if (this.jhinManager)
             {
-                var ammo = ammoComponent.ammoCount;
+                var ammo = jhinManager.ammoCount;
 
                 //Disable UI if we have don't have base primary available
                 var hasOverride = skillLocator.primary.HasSkillOverrideOfPriority(GenericSkill.SkillOverridePriority.Replacement);
-                if ( hasOverride && !ammoComponent.isUlting )
+                if ( hasOverride && !JhinStateManager.SpecialState.Active.HasFlag(jhinManager.specialState)  )
                 {
                     if (!hidden)
                     {
@@ -104,13 +103,11 @@ namespace JhinMod.Content.UI
                     CircleBG.color = Color.grey;
                 }
 
-                
-
                 //Animate circle based on various situations
                 //Display remaining ult time
-                if ( ammoComponent.isUlting )
+                if ( JhinStateManager.SpecialState.Active.HasFlag( jhinManager.specialState ) )
                 {
-                    var ultSkill = ultActiveStateMachine.state as JhinWeaponUltActiveState;
+                    var ultSkill = ultActiveStateMachine.state as JhinWeaponSpecialActiveState;
                     if (ultSkill != null)
                     {
                         Circle.fillAmount = (ultSkill.baseDuration - ultSkill.fixedAge) / ultSkill.baseDuration;
@@ -118,11 +115,11 @@ namespace JhinMod.Content.UI
                 }
 
                 //Display remaining auto-reload time
-                else if ( ammoComponent.CanStartReload() )
+                else if ( jhinManager.CanStartReload() )
                 {
-                    if (ammoComponent.ammoCount != 0)
+                    if (jhinManager.ammoCount != 0)
                     {
-                        Circle.fillAmount = (ammoComponent.reloadAutoDelay - ammoComponent.reloadStopwatch) / ammoComponent.reloadAutoDelay;
+                        Circle.fillAmount = (jhinManager.reloadAutoDelay - jhinManager.reloadStopwatch) / jhinManager.reloadAutoDelay;
                     }
                     else
                     {
@@ -131,7 +128,7 @@ namespace JhinMod.Content.UI
                 }
 
                 //Display reload duration
-                else if ( ammoComponent.startedReload )
+                else if ( jhinManager.startedReload )
                 {
                     var primarySkill = skillLocator.primary.stateMachine.state as WhisperReload;
                     if (primarySkill != null)

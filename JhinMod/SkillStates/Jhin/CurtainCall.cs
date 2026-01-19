@@ -18,24 +18,24 @@ namespace JhinMod.SkillStates
     public class CurtainCall : BaseSkillState
     {
         public float duration = 10f;
-        private JhinStateController jhinStateController;
-        private EntityStateMachine ultStateMachine;
+        private JhinStateManager jhinManager;
+        private EntityStateMachine weaponStateMachine;
 
         public override void OnEnter()
         {
             base.OnEnter();
-            jhinStateController = base.GetComponent<JhinStateController>();
-            ultStateMachine = Helpers.GetEntityStateMachine(this.gameObject, "WeaponMode");
+            jhinManager = base.GetComponent<JhinStateManager>();
+            weaponStateMachine = Helpers.GetEntityStateMachine(this.gameObject, "WeaponMode");
 
             //Stop our current reload state if active, and fill our ammo manually
-            jhinStateController.StopReload( true );
-            jhinStateController.Reload(true);
-            jhinStateController.isUlting= true;
+            jhinManager.StopReload(true);
+            jhinManager.Reload(true);
+            jhinManager.specialState = JhinStateManager.SpecialState.Armed;
 
             Helpers.PlaySound("UltCast",base.gameObject);
             Helpers.PlaySound("UltMusic", base.gameObject);
 
-            this.ultStateMachine.SetNextState( new JhinWeaponUltActiveState() );
+            this.weaponStateMachine.SetNextState( new JhinWeaponSpecialActiveState() );
         }
 
         public override void OnExit()
@@ -46,12 +46,6 @@ namespace JhinMod.SkillStates
         public override void FixedUpdate()
         {
             base.FixedUpdate();
-            if (base.isAuthority && ( !jhinStateController.isUlting || this.fixedAge > this.duration ))
-            {
-                //this.ultStateMachine.SetNextStateToMain();
-                //this.outer.SetNextStateToMain();
-                //jhinStateController.ResetUlt();
-            }
         }
 
         protected virtual BaseWindDown GetNextState()

@@ -17,21 +17,14 @@ namespace JhinMod.SkillStates
 {
     public class CurtainCallCancel : BaseSkillState
     {
-        public float duration = 1f;
-        private JhinStateController jhinStateController;
-        private EntityStateMachine ultStateMachine;
-        private bool wantsCancel;
+        private JhinStateManager jhinManager;
 
         public override void OnEnter()
         {
-            jhinStateController = base.GetComponent<JhinStateController>();
-            ultStateMachine = Helpers.GetEntityStateMachine( base.gameObject, "WeaponMode" );
-            if ( ultStateMachine.state is JhinWeaponUltActiveState )
-            { 
-                var state = (ultStateMachine.state as JhinWeaponUltActiveState);
-                state.duration = state.fixedAge + state.exitDuration + 0.25f;
-            }
-            //jhinStateController.isUlting = false;
+            jhinManager = base.GetComponent<JhinStateManager>();
+            var specialStateManager = Helpers.GetEntityStateMachine(base.gameObject, "WeaponMode").state as JhinWeaponSpecialActiveState;
+            specialStateManager.duration = specialStateManager.fixedAge + specialStateManager.exitDuration; //0.25 is curtain call shoot animation duration
+            jhinManager.specialState = JhinStateManager.SpecialState.ExitStarted;
         }
 
         public override void OnExit()

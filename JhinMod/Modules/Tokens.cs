@@ -54,7 +54,7 @@ namespace JhinMod.Modules
 
             #region Primary
             LanguageAPI.Add(prefix + "PRIMARY_WHISPER_NAME", "Whisper");
-            LanguageAPI.Add(prefix + "PRIMARY_WHISPER_DESCRIPTION", Helpers.agilePrefix + $"Fire a bullet for <style=cIsDamage>{100f * Modules.Config.primaryDamageCoefficient.Value}% damage</style>. The fourth shot <style=cDeath>critically strikes</style> and is <color=#ff5078>exectuing</color>. Can fire up to 4 shots before needing to <style=cIsUtility>reload</style>.");
+            LanguageAPI.Add(prefix + "PRIMARY_WHISPER_DESCRIPTION", Helpers.agilePrefix + $"Fire a bullet for <style=cIsDamage>{100f * Modules.Config.primaryDamageCoefficient.Value}% damage</style>. The fourth shot <style=cDeath>critically strikes</style> and is <color=#ff5078>executing</color>. Can fire up to 4 shots before needing to <style=cIsUtility>reload</style>.");
             LanguageAPI.Add(prefix + "PRIMARY_WHISPER_CRIT_DESCRIPTION", Helpers.agilePrefix + Helpers.executingPrefix + $"Fire a bullet for <style=cIsDamage>{100f * Modules.Config.primaryDamageCoefficient.Value}% damage</style>. <style=cDeath>This shot critically strikes</style>.");
             #endregion
 
@@ -70,9 +70,9 @@ namespace JhinMod.Modules
 
             #region Special
             LanguageAPI.Add(prefix + "SPECIAL_ULT_NAME", "Curtain Call");
-            LanguageAPI.Add(prefix + "SPECIAL_ULT_DESCRIPTION", Helpers.executingPrefix + $"Instantly <style=cIsUtility>reload</style> and empower your primary skill. For the next <style=cIsUtility>10 seconds</style>, using your primary skill fires <style=cIsDamage>explosive</style> rounds for <style=cIsDamage>{100f * Config.specialDamageCoefficient.Value}% damage</style>. This lasts for up to <style=cIsDamage>4</style> shots. <style=cDeath>The fourth shot critically strikes</style>.");
+            LanguageAPI.Add(prefix + "SPECIAL_ULT_DESCRIPTION", Helpers.executingPrefix + $"Instantly <style=cIsUtility>reload</style> and empower your next 4 shots. For the next <style=cIsUtility>10 seconds</style>, using your primary skill fires <style=cIsDamage>explosive</style> rounds for <style=cIsDamage>{100f * Config.specialDamageCoefficient.Value}% damage</style>. <style=cDeath>The fourth shot critically strikes</style>. <style=cIsUtility>Reduce</style> the cooldown by <style=cIsUtility>{100f * Config.specialCDRefund.Value / 4}%</style> for each shot remaining when Curtain Call ends.");
             
-            LanguageAPI.Add(prefix + "SPECIAL_ULT_CANCEL_DESCRIPTION", Helpers.executingPrefix + $"End Curtain Call early.");
+            LanguageAPI.Add(prefix + "SPECIAL_ULT_CANCEL_DESCRIPTION", $"Exit Curtain Call early. <style=cIsUtility>Reduce</style> Curtain Call's cooldown by <style=cIsUtility>{100f * Config.specialCDRefund.Value / 4}%</style> for each shot remaining.");
             LanguageAPI.Add(prefix + "SPECIAL_ULT_SHOT_DESCRIPTION", Helpers.executingPrefix + $"Fire an <style=cIsDamage>explosive</style> round for <style=cIsDamage>{100f * Config.specialDamageCoefficient.Value}% damage</style>.");
             LanguageAPI.Add(prefix + "SPECIAL_ULT_SHOT_CRIT_DESCRIPTION", Helpers.executingPrefix + $"Fire an <style=cIsDamage>explosive</style> round for <style=cIsDamage>{100f * Config.specialDamageCoefficient.Value}% damage</style>. <style=cDeath>This shot critically strikes</style>.");
 

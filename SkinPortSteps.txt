@@ -1,0 +1,11 @@
+Use LMFATIAI or whatever to extract skin to FBX
+Import skin into JhinRoR2_Test.blend
+Remove custom normal info
+flip model if needed
+bind to JhinArmature
+
+to export:
+Select models AND armature
+FBX Export
+Use JhinRoR2 preset
+No animation

@@ -5,11 +5,13 @@ using System.Collections.Generic;
 namespace JhinMod.Content.Components
 {
     /// <summary>
-    /// Component that allows binding multiple transforms, instead of just one
+    /// Allows binding multiple transforms, instead of just one.
+    /// Used to get around the limitation of the skinDef system only allowing mesh and material swapss
     /// </summary>
     [RequireComponent(typeof(ChildLocator))]
     public class BindPairLocator : MonoBehaviour
     {
+        // Serializable is needed for BindPairs to be created during Asset assignment
         [Serializable]
         public class BindPair
         {
@@ -21,39 +23,40 @@ namespace JhinMod.Content.Components
 
         public GameObject target;
 
-        [SerializeField]
-        public List<BindPair> bindPairs = new List<BindPair>();
+        public List<BindPair> manualBindPairs = new List<BindPair>();
 
+        /// <summary>
+        /// If enabled, BindPairs() will automatically search for matching Transform names between the "armatures" of self and target object
+        /// </summary>
         public bool enableAutoBinding = false;
         public List<BindPair> autoBindPairs = new List<BindPair>();
 
+        /// <summary>
+        /// List of all objects that form the bound object, used to reference parts or the object as a whole after it has been reparented
+        /// </summary>
+        public List<GameObject> allObjects = new List<GameObject>();
+
         public void AssignStringsToTransforms()
         {
-            // Bind pairs to respective bones or attachments
-            foreach (var pair in this.bindPairs)
+            foreach (var pair in manualBindPairs)
             {
-                Transform child1 = null;
-                Transform child2 = null;
-
-                var selfComp = this.gameObject.GetComponent<ChildLocator>();
+                var selfComp = gameObject.GetComponent<ChildLocator>();
                 if (selfComp)
                 {
-                    child1 = selfComp.FindChild(pair.selfLocatorString);
+                    selfComp.TryFindChild(pair.selfLocatorString, out pair.selfTransform);
                 }
 
                 ChildLocator tarComp = target.GetComponentInChildren<ChildLocator>();
                 if (tarComp)
                 {
-                    child2 = tarComp.FindChild(pair.targetLocatorString);
+                    tarComp.TryFindChild(pair.targetLocatorString, out pair.targetTransform);
                 }
 
-                if (child1 != null)
+                if (!pair.selfTransform || !pair.targetTransform)
                 {
-                    pair.selfTransform = child1;
-                }
-                if (child2 != null)
-                {
-                    pair.targetTransform = child2;
+                    var selfTransformErrStr = pair.selfTransform ? "" : $" [self: {pair.selfLocatorString} NULL]";
+                    var tarTransformErrStr = pair.targetTransform ? "" : $" [target: {pair.targetLocatorString} NULL]";
+                    Debug.LogError($"BindPair Transform not found!" + selfTransformErrStr + tarTransformErrStr);
                 }
             }
         }
@@ -65,32 +68,33 @@ namespace JhinMod.Content.Components
 
         public void AddBindPair(string selfLocatorString, string targetLocatorString)
         {
-            var newBindPair = CreateBindPair(selfLocatorString, targetLocatorString);
-            this.bindPairs.Add( newBindPair );
-        }
-
-        public void AddBindPair(string locatorString)
-        {
-            var newBindPair = CreateBindPair(locatorString, locatorString);
-            this.bindPairs.Add(newBindPair);
-        }
-
-        public void AddBindPairs( string[] locatorStrings)
-        {
-            foreach (var locatorString in locatorStrings)
+            foreach ( BindPair bindPair in manualBindPairs)
             {
-                var newBindPair = CreateBindPair(locatorString, locatorString);
-                this.bindPairs.Add(newBindPair);
+                if (selfLocatorString == bindPair.selfLocatorString) return;
             }
+            var newBindPair = CreateBindPair(selfLocatorString, targetLocatorString);
+            manualBindPairs.Add( newBindPair );
         }
 
         public void BindPairs()
         {
             this.AssignStringsToTransforms();
-            // Bind pairs to respective bones or attachments
-            foreach (var pair in this.bindPairs)
+
+            ChildLocator selfComp = gameObject.GetComponent<ChildLocator>();
+            var selfArmature = selfComp.FindChild("ArmatureRoot");
+
+            if ( selfArmature )
             {
-                if ( pair.selfTransform != null && pair.targetTransform != null )
+                foreach (var modelFXobj in selfArmature.parent.GetComponentsInChildren<Transform>())
+                {
+                    allObjects.Add(modelFXobj.gameObject);
+                }
+            }
+
+            // Bind pairs to respective bones or attachments
+            foreach (var pair in manualBindPairs)
+            {
+                if ( pair.selfTransform && pair.targetTransform )
                 {
                     pair.selfTransform.SetParent(pair.targetTransform);
                     pair.selfTransform.position = pair.targetTransform.position;
@@ -100,12 +104,9 @@ namespace JhinMod.Content.Components
             }
             if ( enableAutoBinding )
             {
-                ChildLocator selfComp = gameObject.GetComponent<ChildLocator>();
                 ChildLocator tarComp = target.GetComponentInChildren<ChildLocator>();
 
-                var selfArmature = selfComp.FindChild("ArmatureRoot");
                 var targetArmature = tarComp.FindChild("ArmatureRoot");
-
                 if ( selfArmature && targetArmature )
                 {
                     var targetBones = new Dictionary<string, Transform>();
@@ -117,7 +118,7 @@ namespace JhinMod.Content.Components
                     var selfBones = selfArmature.GetComponentsInChildren<Transform>();
                     foreach (Transform bone in selfBones)
                     {
-                        foreach ( BindPair bindPair in bindPairs )
+                        foreach ( BindPair bindPair in manualBindPairs )
                         {
                             if (bindPair.selfTransform.name == bone.name) continue;
                         }
