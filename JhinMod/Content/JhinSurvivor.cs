@@ -9,6 +9,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using JhinMod.Content.SkillDefs;
 using JhinMod.SkillStates;
+using UnityEngine.UIElements;
 
 namespace JhinMod.Modules.Survivors
 {
@@ -97,6 +98,17 @@ namespace JhinMod.Modules.Survivors
             var ultStateMachine = this.bodyPrefab.AddComponent<EntityStateMachine>();
             ultStateMachine.customName = "WeaponMode";
             ultStateMachine.mainStateType = new SerializableEntityStateType(typeof(JhinWeaponMainState));
+
+            //Update NetworkStateMachine to hold added SM
+            var smNetwork = bodyPrefab.GetComponent<NetworkStateMachine>();
+            var esmArrOldLength = smNetwork.stateMachines.Length;
+            var esmArrNew = new EntityStateMachine[esmArrOldLength + 1];
+            for (int i = 0; i < esmArrOldLength; i++)
+            {
+                esmArrNew[i] = smNetwork.stateMachines[i];
+            }
+            esmArrNew[esmArrOldLength] = ultStateMachine;
+            smNetwork.stateMachines = esmArrNew;
 
             //Override ragdoll death behavior with animated death EntityState
             CharacterDeathBehavior characterDeathBehavior = bodyPrefab.GetComponent<CharacterDeathBehavior>();

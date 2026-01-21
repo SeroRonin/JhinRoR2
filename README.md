@@ -32,15 +32,15 @@ Since markdown doesn't support embedding youtube videos, the showcase can be fou
 ### Features
 * Unique scaling and ammo system iconic to Jhin's playstyle in League of Legends
 * Animations from League, with custom animations to bridge the difference in game styles
-* SFX based on which skin you use[^skinSFX]
-* Item Display support up to SOTV[^itemDisplay]
+* SFX and VFX based on which skin you use (see the table below for what is implemented)[^skinFX]
+* Item Display support up to Alloyed Collective[^itemDisplay]
 * Highly configurable, change most values of the mod to your liking!
 
 ### Planned Features
 > Features I would like to add, should I have the motivation to continue working on this
-* More Custom VFX with skin-dependancy
-* VO and Emotes built off of LemonLust's designs
-* An alternate ability based off of Captive Audience[^altAbility]
+* More Custom VFX
+* Optional VO for ambient or key events, like Jhin's counting or whistling when idle
+* A Utility overhaul to combine Deadly Flourish with the unimplemented Captive Audience[^utilityOverhaul]
 
 ---
 
@@ -95,7 +95,7 @@ Dancing Grenade functions similarly to Huntress' Glaive, but it prioritizes new 
 
 <img src="https://user-images.githubusercontent.com/8404018/230709609-37c47ac1-56b2-460c-b738-5a40c25b7cd4.png" width="30%" />
 
-Deadly Flourish is a simple beam attack that stuns every enemy it hits. It triggers Jhin's passive as if he had landed a crit, with double the duration. Additionally, any marked enemies are rooted.
+Deadly Flourish is a simple beam attack that stuns every enemy it hits. Additionally, any marked enemies are rooted. Hits trigger Jhin's movespeed passive as if he had landed a crit, with double the duration. 
 </details>
 
 #
@@ -111,6 +111,7 @@ Deadly Flourish is a simple beam attack that stuns every enemy it hits. It trigg
 ![ammoUIpreview2](https://user-images.githubusercontent.com/8404018/228164250-abe1fa86-4619-4044-81b1-d824592ad9f2.gif)
 
 Curtain Call is a primary skill override, like that of Railgunner's scope. For 10 seconds, it replaces Whisper with 4 shots that deal massive AOE damage. It automatically reloads Whisper as well, so you don't have to worry about reloading after firing all 4 shots.
+Additionally, it will refund a percentage of the cooldown for each shot remaining when Curtain Call ends.
 
 **The wording on the execute is wrong, and has since been fixed (up to 300% bonus damage based on missing health, or 3% per 1%)
 
@@ -149,15 +150,12 @@ Dark Cosmic and Mythmaker are not possible with the default skin setup. If I get
 
 ## Known Issues
 > Bugs can be reported under Github Issues, or through my Discord: [https://discord.gg/RSs2kA7yRu](https://discord.gg/RSs2kA7yRu)
-* **[General]** Last I checked, the mod had some major issues with multiplayer. I am unsure if this is currently the case though, I do not have the means to properly test it.
+* **[Multiplayer]** Last I checked, the mod had some major issues with multiplayer involving CROSSPLAY. I am unsure if this is currently the case though, I do not have the means to properly test it.
+* **[Multiplayer]** To non-local players (anybody viewing another player on Jhin), the fourth shot will occassionally fail, producing visual desync. This never happens to the local Jhin, and only results in a visual issue that eventually fixes itself. I'm not sure what causes this exactly yet, though I believe it might be a race condition or a floating point error
+* **[Multiplayer]** SFX/VFX Override applies to ALL Jhins. This is not intended but requires networking the dynamic SFX/VFX system, so it is not currently a priority
 
 ## To Do
-* Better Movespeed Buff Icon
-* Custom Indicator for Dancing Grenade
-* Make Ult Execute group with base damage
-* Ult rocket jumping?
-* Hopoo-eqsue/RoR2-friendly asset variants
-* Achievments + Unlockable criteria (other abilties, skins, etc)
+> This section has been moved to the [github](https://github.com/SeroRonin/JhinRoR2) under 'ToDO.txt', please check there instead
 
 
 ## Special Credits and Thanks
@@ -176,15 +174,14 @@ Dark Cosmic and Mythmaker are not possible with the default skin setup. If I get
 > See the github page for footnotes that don't properly render here on Thunderstore
 
 
-[^skinSFX]:
-    There is also the option to override which set of SFX or VFX to use in the config. These do not require a restart, but may cause issues with model FX
+[^skinFX]:
+    There is also the option to override which set of SFX or VFX to use in the config. These do not require a restart.
+
 [^itemDisplay]:
     Some items with minimal or lackluster visuals, such as Leeching Seed, are simply hidden. I simply could not find extra space to place certain items without non-sensically placing them around the cloak.
-[^altAbility]:
-    The planned ability would have jhin place down his traps, which would function as expected.
-    Additionally, I want to implement shooting the traps to detonate the instantly, pushing the player back if they are close enough.
-[^armorFootnote]:
-    Jhin does not have any armor at the moment, but I may add some later, should his lack of mobility be too punishing. All stats can be modified via Config, but require a restart to take effect
+
+[^utilityOverhaul]:
+	See 'ToDO.txt' on [github](https://github.com/SeroRonin/JhinRoR2) for details
+ 
 [^legendary]:
     As far as I know, skins in RoR2 do not support custom animation overrides, so unfortunately Legendary skins are not possible without a duplicate survivor. It may be possible with some custom code, but at the moment there is nothing in the works.
-

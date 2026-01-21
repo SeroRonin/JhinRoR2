@@ -1,26 +1,49 @@
 Finish Update
 
-Implement Ult Rocketjumping
-Implement remaining Ult VFX models ( SKTT1 Wings )
-Implement Dynamic SFX for bullet hits, W hits, and Ult projectile (travel and explosion)
+Experiment: Utility Overhaul
+- Combine both Deadly Flourish and Captive Audience
+- While holding down Captive Audience (or toggle via config), replace Primary with Deadly Flourish and Secondary with Lotus Trap
+-- If implementing this method, display Deadly Flourish and Lotus Trap as options in a skill family, with the chosen option taking over primary
+-- Alternative use method: Tap for mine, hold to aim Deadly Flourish (in this case, make two passive skill families to display info?)
+- Deadly Flourish functions nearly the same as before, with a few changes:
+-- Longer cooldown, but more damage base damage.
+-- Passes through small enemies, stops on large ones
+- Lotus Trap starts with two stocks, increased by Hardlight Afterburner. Lays down a trap that needs to arms a second after landing, sticking to the first surface or enemy hit.
+-- Once armed, Lotus Traps will trigger when enemies are within a certain range. Triggered traps create a zone that slows and marks enemies
+-- Lotus Traps have guaranteed procs against enemies who have recently been rooted by Deadly Flourish
+-- Passively, killing an elite or boss monster spawns a triggered Lotus Trap at their location
 
-Brainstorm on how to make Deadly Flourish better
-- Idea: Passes through small enemies, stops on large ones. More damage to balance out
-- Experiment: Moving while casting Deadly Flourish
-Experiment: Alternate Abilty - Traps, trigger when enemy approaches, slows and marks, then explodes
-- Idea: Traps arm after set time, allowing them to be thrown into the air. If they hit a surface, they attach to it. If they are triggered midair, they attach to the creature that triggered them. 
-- Idea: Death explosions on elites
-- Idea: Traps can be shot to detonate immediately
-- Idea: Traps can be used to blast jump
-Experiment: Dark Cosmic
+Experiement: Explosive Jumping with Ult
+
+Experiment: Legendary Skins
+Would need a ton of compatibility layers and custom logic, but perhaps there's a way to manipulate the skins over the base armature while still providing the 
+custom animations
+
+Model:
+- Concept for Hopoo-esque/RoR2 friendly assets as a skin (aka design a version of jhin if he was made originally for RoR2)
+
+Animation:
+- Change pistol to be bound to hands instead of floating, would make blending less of an issue
+- Jump and jump float need less static animations with better transitions
+- proper torso turning for upper body rotation when not shooting?
+-- how to achieve while preserving animations? Does unity have delta stuff?
+-- maybe separating spine bones into unique rotations, and just rotating them by percentage until spine3?
+
+SFX/Audio:
+- Implement Dynamic SFX for bullet hits, W hits, and Ult projectile (travel and explosion)Implement Dynamic SFX for bullet hits, W hits, and Ult projectile (travel and explosion)
+- Minor Optional VO for things like Jhin's counting and idle whistling
+-- Alternatively, research and adapt LemonLust's design for event-based VO triggers 
 
 VFX:
+- Add Custom Dither effect to animated shaders to help reduce visual clash
 - Base (Gun firing FX, Better Q Trail, Q hit particle, Better W beam, Ult fire, Ult Explosion, Ult Trail)
+-- When creating these, sample a gradient for most simple effects, so that it is easy to swap out the gradient to create variants
 - High Noon ( Tan-ish Recolors of base for starters, more advanced later )
 - Blood Moon ( Purple-ish Recolors, same ^ )
-- SKTT1 ( Tan-ish Recolors, ^ )
+- SKTT1 ( Ult ModelFX!!! Tan-ish Recolors, ^ )
 - Project ( Q ghost, Q trail, Ult fire, Ult Explosion, Ult Trail )
-- Shan Hai ( Red-ish Recolors, ^ )
+- Shan Hai ( Ult ModelFX!!! Red-ish Recolors, ^ )
 - DWG ( Blue-ish Recolors, ^ )
 - Empyrean ( Dark-ish Recolors, ^ )
-- DWG ( Cyan-ish Recolors, ^ )
+- Soul Fighter ( Cyan-ish Recolors, ^ )
+- Arcana (Gold-ish Recolors, ^ )

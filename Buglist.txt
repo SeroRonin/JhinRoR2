@@ -1,0 +1,10 @@
+General:
+- Project bullet VFX travels lower than actual bullet
+- Ult projectile comes from camera instead of barrel. Super noticeable in mp
+
+Multiplayer:
+Visual - Other clients often have desynced ammo counts, resulting in multiple visual bugs
+	-- mechanically everything works fine, including 4th crit
+	-- For some reason, 4th shot occasionally exits early, floating point error?
+	-- Fire logic never gets ran, fire time is about 0.249, regular exit is about 0.25 on fourth shot, but bugged version happens on 0.2333333
+Visual/Audio - Overrides for SFX/VFX affect ALL Jhins, not just locally owned

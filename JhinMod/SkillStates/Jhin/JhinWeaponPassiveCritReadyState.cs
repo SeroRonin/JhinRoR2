@@ -66,11 +66,12 @@ namespace JhinMod.SkillStates
             }
 
 
-            if (isAuthority && skillLocator)
+            if (skillLocator)
             {
                 skillLocator.primary.SetSkillOverride(this, primaryOverrideSkillDef, GenericSkill.SkillOverridePriority.Upgrade);
             }
         }
+
         public override void OnExit()
         {
             Helpers.StopSound("PassiveCritSpin", gameObject);
@@ -83,7 +84,7 @@ namespace JhinMod.SkillStates
             }
 
 
-            if (isAuthority && skillLocator)
+            if (skillLocator)
             {
                 skillLocator.primary.UnsetSkillOverride(this, primaryOverrideSkillDef, GenericSkill.SkillOverridePriority.Upgrade);
             }

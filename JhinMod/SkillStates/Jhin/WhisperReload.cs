@@ -28,11 +28,6 @@ namespace JhinMod.SkillStates
 
         public override void OnExit()
         {
-            if (!this.hasReloaded)
-            {
-                //this.jhinStateController.StopReload(true, 2f, true);
-            }
-
             base.OnExit();
         }
 
@@ -41,12 +36,11 @@ namespace JhinMod.SkillStates
             base.FixedUpdate();
             if (this.jhinStateController.startedReload && base.fixedAge >= this.duration )
             {
-                this.PerformReload(); 
-                this.outer.SetNextStateToMain();
-            }
-            if (!base.isAuthority || base.fixedAge < this.duration)
-            {
-                return;
+                this.PerformReload();
+                if (base.isAuthority)
+                {
+                    this.outer.SetNextStateToMain();
+                }
             }
         }
 

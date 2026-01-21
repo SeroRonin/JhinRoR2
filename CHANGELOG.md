@@ -12,8 +12,12 @@ Still haven't looked into multiplayer issues but I just don't have the time for 
 * **[Buff]** Curtain Call now refunds cooldown for the amount of shots left, up to 60% (Configurable)
 * **[Bugfix]** Fixed an issue where SFX was not obeying the ingame setting for SFX volume
 * **[Bugfix]** Fixed an issue where ult model FX would only animate once
+* **[Bugfix]** ModelFX now ignores VFX Override
 * **[Bugfix]** Overhauled Curtain Call state machine logic to reduce edgecase bugs, specifically during state transitions
 * **[Bugfix]** Added proper code to handle execute damage on Curtain Call, changing the damage from two separated instances into one (`base damage` `execute damage` to `base damage + execute damage`)
+* **[Bugfix]** Multiplayer: Deadly Flourish now plays VFX on other Jhins
+* **[Bugfix]** Multiplayer: Fixed an issue where other Jhins would get stuck in Curtain Call's idle animation
+* **[Bugfix]** Multiplayer: Fixed a possible issue with CustomEmotesApi that would cause clients to not animate properly
 > These changes include a non-substantial code refactor to multiple systems, to target existing edge cases. If any new issues arise, please let me know!
 
 CONFIG CHANGE: Delete your config to get new options and updated values!

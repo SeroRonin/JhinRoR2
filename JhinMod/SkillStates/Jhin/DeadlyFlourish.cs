@@ -66,16 +66,14 @@ namespace JhinMod.SkillStates
 
                 base.characterBody.AddSpreadBloom(1.5f);
                 EffectManager.SimpleMuzzleFlash(EntityStates.Commando.CommandoWeapon.FirePistol2.muzzleEffectPrefab, base.gameObject, this.muzzleString, false);
-                
+
+                Ray aimRay = base.GetAimRay();
+                Helpers.PlayVFXDynamic("DeadlyFlourishBeam", base.gameObject, muzzleString, true, aimRay);
+                Helpers.PlayVFXDynamic("DeadlyFlourishMuzzle", base.gameObject, muzzleString, true, aimRay);
 
                 if (base.isAuthority)
                 {
-                    Ray aimRay = base.GetAimRay();
-
                     base.AddRecoil(-1f * DeadlyFlourish.recoil, -2f * DeadlyFlourish.recoil, -0.5f * DeadlyFlourish.recoil, 0.5f * DeadlyFlourish.recoil);
-
-                    Helpers.PlayVFXDynamic("DeadlyFlourishBeam", base.gameObject, muzzleString, true, aimRay);
-                    Helpers.PlayVFXDynamic("DeadlyFlourishMuzzle", base.gameObject, muzzleString, true, aimRay);
 
                     new BulletAttack
                     {
@@ -114,7 +112,6 @@ namespace JhinMod.SkillStates
         }
         private bool BulletHitCallback(BulletAttack bulletAttack, ref BulletHit hitInfo)
         {
-
             var result = BulletAttack.defaultHitCallback(bulletAttack, ref hitInfo);
             HealthComponent healthComponent = hitInfo.hitHurtBox ? hitInfo.hitHurtBox.healthComponent : null;
 

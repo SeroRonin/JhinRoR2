@@ -187,7 +187,7 @@ namespace JhinMod
                 }
                 if ( !JhinPlugin.playerLobbyModelFX.ContainsKey( self.mannequinInstanceTransform ) )
                 {
-                    var modelFXprefab = Helpers.GetVFXDynamic("ModelFX", skinIndex);
+                    var modelFXprefab = Helpers.GetVFXDynamic("ModelFX", skinIndex, defaultToBase: false, ignoreOverride: true);
                     if (modelFXprefab != null)
                     {
                         var modelFX = UnityEngine.Object.Instantiate<GameObject>(modelFXprefab, self.mannequinInstanceTransform);

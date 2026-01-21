@@ -8,6 +8,7 @@ using JhinMod.Modules;
 using System;
 using JhinMod.Content.SkillDefs;
 using RoR2.Skills;
+using R2API.Utils;
 
 namespace JhinMod.Content.Components
 {
@@ -42,19 +43,28 @@ namespace JhinMod.Content.Components
         public SpecialState specialState = SpecialState.Inactive;
 
         [Flags]
+        public enum PrimaryState
+        {
+            Armed = 1 << 0,
+            PassiveArmed = 1 << 1,
+            Attacking = 1 << 2,
+            Reload = 1 << 3,
+            ReloadInterrupted = 1 << 4
+        }
+
+        [Flags]
         public enum SpecialState
         {
-            Default = 0,
             Inactive = 1 << 0,
             Armed = 1 << 1,
             LastShot = 1 << 2,
             ExitStarted = 1 << 3,
-            ExitEffectStarted = 1 << 4,
-            Exiting = ExitStarted | ExitEffectStarted,
-            Active = Armed | LastShot | ExitStarted | ExitEffectStarted
+            ExitOutStarted = 1 << 4,
+            Exiting = ExitStarted | ExitOutStarted,
+            Active = Armed | LastShot | ExitStarted | ExitOutStarted
         }
 
-        private EntityStateMachine jhinStateMachine;
+        private EntityStateMachine jhinWeaponStateMachine;
         private Animator modelAnimator;
 
         public GameObject modelFX;
@@ -62,7 +72,7 @@ namespace JhinMod.Content.Components
 
         private void Awake()
         {
-            jhinStateMachine = Helpers.GetEntityStateMachine(gameObject, "WeaponMode");
+            jhinWeaponStateMachine = Helpers.GetEntityStateMachine(gameObject, "WeaponMode");
             var modelLocator = GetComponent<ModelLocator>();
             modelAnimator = modelLocator.modelTransform.GetComponent<Animator>();
         }
@@ -74,10 +84,10 @@ namespace JhinMod.Content.Components
 
             if (modelFX == null)
             {
-                var modelFXprefab = Helpers.GetVFXDynamic("ModelFX", gameObject);
+                var modelFXprefab = Helpers.GetVFXDynamic("ModelFX", gameObject, defaultToBase: false, ignoreOverride: true);
                 if (modelFXprefab != null)
                 {
-                    modelFX = Instantiate(modelFXprefab, gameObject.transform); 
+                    modelFX = Instantiate(modelFXprefab, gameObject.transform);
                     var bindPairComp = modelFX.GetComponent<BindPairLocator>();
                     bindPairComp.target = base.gameObject.GetComponent<ModelLocator>()?.modelTransform.gameObject;
                     bindPairComp.enableAutoBinding = true;
@@ -165,14 +175,15 @@ namespace JhinMod.Content.Components
 
             if (!SpecialState.Active.HasFlag(specialState))
             {
-                //Start reload from empty criteria
-                if (!startedReload )
+                if (!startedReload)
                 {
                     //Start reload from autoreload timer
                     if (reloadStopwatch >= reloadAutoDelay)
                     {
                         EnterReloadState();
                     }
+
+                    //Start reload from empty criteria
                     if (ammoCount <= 0)
                     {
                         //Start reload from last bullet fired
@@ -188,18 +199,18 @@ namespace JhinMod.Content.Components
                     }
                 }
 
-                if ( ammoCount == 1 )
+                if (ammoCount == 1)
                 {
-                    if ( !passiveCritArmed )
+                    if (!passiveCritArmed)
                     {
                         passiveCritArmed = true;
-                        jhinStateMachine.SetNextState(new JhinWeaponPassiveCritReadyState());
+                        jhinWeaponStateMachine.SetNextState(new JhinWeaponPassiveCritReadyState());
                     }
                 }
-                else if ( passiveCritArmed )
-                { 
+                else if (passiveCritArmed)
+                {
                     passiveCritArmed = false;
-                    jhinStateMachine.SetNextStateToMain();
+                    jhinWeaponStateMachine.SetNextStateToMain();
                 }
             }
 
@@ -215,19 +226,19 @@ namespace JhinMod.Content.Components
                 timeSinceFire += Time.deltaTime;
 
                 //We still have bullets, reset timer if not already reset
-                if ( CanStartReload() && !paused )
+                if (CanStartReload() && !paused)
                 {
                     reloadStopwatch += Time.deltaTime;
                 }
                 //We have max bullets, reset timer if not already reset
-                else if ( reloadStopwatch != 0  )
+                else if (reloadStopwatch != 0)
                 {
                     reloadStopwatch = 0f;
                 }
             }
-            else 
+            else
             {
-                if ( ammoCount >= 0 )
+                if (ammoCount >= 0)
                 {
                     reloadStopwatch = 0f;
                 }
@@ -235,6 +246,19 @@ namespace JhinMod.Content.Components
                     reloadStopwatch = reloadAutoDelay;
 
             }
+        }
+
+        public void SetAmmo(int ammo)
+        {
+            Debug.LogWarning("Set Ammo");
+            ammoCount = ammo;
+        }
+
+        public void TakeAmmo(int ammo)
+        {
+            var newAmmoCount = Mathf.Max(0, ammoCount - ammo);
+
+            SetAmmo(newAmmoCount);
         }
 
         public bool CanStartReload()
@@ -247,26 +271,31 @@ namespace JhinMod.Content.Components
         public void EnterReloadState()
         {
             var skillLocator = GetComponent<SkillLocator>();
-            skillLocator.primary.stateMachine.SetNextState( new WhisperReload());
+            skillLocator.primary.stateMachine.SetNextState(new WhisperReload());
 
             startedReload = true;
         }
 
-        public void Reload( bool full = false, int count = 1)
+        public void Reload(bool full = false, int count = 1)
         {
-            if (full) ammoCount = ammoMax;
-            else ammoCount += count;
+            Debug.LogWarning("Reload");
+            int newAmmoCount;
+            if (full)
+                newAmmoCount = ammoMax;
+            else
+                newAmmoCount = Math.Min(ammoMax, ammoCount + count);
 
+            SetAmmo(newAmmoCount);
             ResetReload();
         }
 
-        public void PauseReload(bool interrupt = false, float delay = 1f )
+        public void PauseReload(bool interrupt = false, float delay = 1f)
         {
             paused = true;
             ResetReload(interrupt, delay);
         }
 
-        public void StopReload( bool interrupt = false, float delay = 1f, bool ignoreStateChange = false )
+        public void StopReload(bool interrupt = false, float delay = 1f, bool ignoreStateChange = false)
         {
             var skillLocator = GetComponent<SkillLocator>();
 
@@ -274,10 +303,10 @@ namespace JhinMod.Content.Components
 
             paused = false;
 
-            ResetReload( interrupt, delay );
+            ResetReload(interrupt, delay);
         }
 
-        public void ResetReload( bool interrupt = false, float delay = 1f)
+        public void ResetReload(bool interrupt = false, float delay = 1f)
         {
             Helpers.StopSound("Reloads", base.gameObject);
 
@@ -287,57 +316,9 @@ namespace JhinMod.Content.Components
             interrupted = interrupt;
         }
 
-        public void TakeAmmo( int ammo )
-        {
-            if (CanTakeAmmo(ammo) )
-            {
-                ammoCount -= ammo;
-            }
-        }
 
-        public bool CanTakeAmmo( int ammo )
-        {
-            if (ammoCount <= 0) return false;
-            if (ammo > ammoCount) return false;
-            return true;
-        }
-
-        public override bool OnSerialize(NetworkWriter writer, bool forceAll)
-        {
-            if (forceAll)
-            {
-                writer.Write(ammoCount);
-                return true;
-            }
-            bool flag = false;
-            if ((base.syncVarDirtyBits & 1U) != 0U)
-            {
-                if (!flag)
-                {
-                    writer.WritePackedUInt32(base.syncVarDirtyBits);
-                    flag = true;
-                }
-                writer.Write(ammoCount);
-            }
-            if (!flag)
-            {
-                writer.WritePackedUInt32(base.syncVarDirtyBits);
-            }
-            return flag;
-        }
-
-        public override void OnDeserialize(NetworkReader reader, bool initialState)
-        {
-            if (initialState)
-            {
-                ammoCount = reader.ReadInt16();
-                return;
-            }
-            int num = (int)reader.ReadPackedUInt32();
-            if ((num & 1) != 0)
-            {
-                ammoCount = reader.ReadInt16();
-            }
-        }
+        public float debugLastFireTime = 0f;
+        public float debugLastFixedAge = 0f;
+        public float debugLastDuration = 0f;
     }
 }

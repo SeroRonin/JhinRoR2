@@ -58,7 +58,10 @@ namespace JhinMod.SkillStates
             this.duration = 1 / this.characterBody.attackSpeed;
             this.fireTime = WhisperPrimary.baseFireDelayPercent * this.durationAnimation;
             this.muzzleString = "Muzzle";
-            this.isCrit = RollCrit();
+            if (base.isAuthority)
+            {
+                this.isCrit = RollCrit();
+            }
             //this.earlyExitTime = 1 / this.characterBody.attackSpeed;
 
             if (Config.primaryInstantShot.Value == true && shotIndex != 4 )
@@ -72,8 +75,9 @@ namespace JhinMod.SkillStates
 
             this.PlayFireAnimation();
 
-
+            Debug.LogWarning($"WhisperFireEnter current shotIndex: {shotIndex}");
         }
+
         public void PlayFireAnimation()
         {
             var shotIndex = JhinStateManager.ammoMax - (this.jhinManager.ammoCount - 1 );
@@ -144,7 +148,7 @@ namespace JhinMod.SkillStates
                     bulletAttack.Fire();
                     this.OnFireBulletAuthority(aimRay);
                 }
-                
+
                 jhinManager.TakeAmmo(1);
                 jhinManager.isAttacking = false;
             }
@@ -332,20 +336,25 @@ namespace JhinMod.SkillStates
             }
         }
 
+        bool debugFlag;
+
         public override void FixedUpdate()
         {
-            base.FixedUpdate();
-
+            jhinManager.debugLastFireTime = this.fireTime;
+            jhinManager.debugLastFixedAge = this.fixedAge;
+            jhinManager.debugLastDuration = this.duration;
             if ( base.fixedAge >= this.fireTime)
             {
                 this.Fire();
             }
 
-            if (base.fixedAge >= this.duration && base.isAuthority)
+            if (base.fixedAge >= this.duration && base.isAuthority && this.hasFired)
             {
                 this.outer.SetNextStateToMain();
                 return;
             }
+
+            base.FixedUpdate();
         }
 
         public override InterruptPriority GetMinimumInterruptPriority()

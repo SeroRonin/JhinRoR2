@@ -245,18 +245,18 @@ namespace JhinMod.Modules
             EffectManager.SpawnEffect(effectPrefab, effectData, transmit);
         }
 
-        public static GameObject GetVFXDynamic(string vfxString, int skinIndex)
+        public static GameObject GetVFXDynamic(string vfxString, int skinIndex, bool defaultToBase = true, bool ignoreOverride = false)
         {
             GameObject effectPrefab = null;
 
-            string skinName = GetSkinNameVFX(skinIndex);
+            string skinName = GetSkinNameVFX(skinIndex, ignoreOverride);
 
             //Search table for matching key, otherwise use default skin
             if (Asset.vfxPrefabs.ContainsKey($"{skinName}_{vfxString}"))
             {
                 effectPrefab = Asset.vfxPrefabs[$"{skinName}_{vfxString}"];
             }
-            else if (Asset.vfxPrefabs.ContainsKey($"Jhin_{vfxString}")) //Redunant ContainsKey check, but neccessary to prevent NREs stopping future code
+            else if (defaultToBase && Asset.vfxPrefabs.ContainsKey($"Jhin_{vfxString}")) //Redunant ContainsKey check, but neccessary to prevent NREs stopping future code
             {
                 effectPrefab = Asset.vfxPrefabs[$"Jhin_{vfxString}"];
             }
@@ -264,44 +264,10 @@ namespace JhinMod.Modules
             return effectPrefab;
         }
 
-        public static GameObject GetVFXDynamic(string vfxString, GameObject player)
+        public static GameObject GetVFXDynamic(string vfxString, GameObject player, bool defaultToBase = true, bool ignoreOverride = false)
         {
             int skinIndex = (int)player.GetComponent<CharacterBody>().skinIndex;
-            return GetVFXDynamic(vfxString, skinIndex);
-        }
-
-
-
-        public static GameObject SpawnVFXDynamic(string vfxString, GameObject player, bool shouldParent)
-        {
-            var prefab = GetVFXDynamic(vfxString, player);
-
-            if (prefab == null) { return null; }
-
-            if (shouldParent)
-            {
-                return UnityEngine.Object.Instantiate<GameObject>(prefab, player.transform);
-            }
-            else
-            {
-                return UnityEngine.Object.Instantiate<GameObject>(prefab, player.transform.position, player.transform.rotation);
-            }
-        }
-
-        public static GameObject SpawnVFXDynamic(string vfxString, int index, Transform parent)
-        {
-            var prefab = GetVFXDynamic(vfxString, index);
-
-            if (prefab == null) { return null; }
-
-            if (parent)
-            {
-                return UnityEngine.Object.Instantiate<GameObject>(prefab, parent);
-            }
-            else
-            {
-                return UnityEngine.Object.Instantiate<GameObject>(prefab);
-            }
+            return GetVFXDynamic(vfxString, skinIndex, defaultToBase, ignoreOverride);
         }
 
         public static string GetSkinName(int skinIndex)
@@ -333,18 +299,18 @@ namespace JhinMod.Modules
             }
         }
 
-        public static string GetSkinNameSFX(int skinIndex)
+        public static string GetSkinNameSFX(int skinIndex, bool ignoreOverride = false)
         {
             var index = skinIndex;
-            if (Config.sfxOverride.Value != Config.SkinOptions.Dynamic) index = (int)Config.sfxOverride.Value;
+            if (Config.sfxOverride.Value != Config.SkinOptions.Dynamic && !ignoreOverride) index = (int)Config.sfxOverride.Value;
 
             return GetSkinName(index);
         }
 
-        public static string GetSkinNameVFX( int skinIndex)
+        public static string GetSkinNameVFX( int skinIndex, bool ignoreOverride = false)
         {
             var index = skinIndex;
-            if (Config.vfxOverride.Value != Config.SkinOptions.Dynamic) index = (int)Config.vfxOverride.Value;
+            if (Config.vfxOverride.Value != Config.SkinOptions.Dynamic && !ignoreOverride) index = (int)Config.vfxOverride.Value;
 
             return GetSkinName(index);
         }

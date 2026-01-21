@@ -65,30 +65,20 @@ namespace JhinMod.SkillStates
 
         public override void OnExit()
         {
-            Helpers.StopSound("UltMusic", gameObject);
-
-            if (animatorComponent)
-            {
-                var layerIndex = animatorComponent.GetLayerIndex("UpperBody Ult, Override");
-                animatorComponent.SetLayerWeight(layerIndex, 0f);
-            }
-
+            DoOnExitEffects();
             ClearOverrides();
 
             var specialSkill = skillLocator.special;
             specialSkill.DeductStock(1);
-            specialSkill.RunRecharge( jhinManager.ammoCount * ( Config.specialCDRefund.Value / JhinStateManager.ammoMax) * Config.specialCD.Value);
+            specialSkill.RunRecharge(jhinManager.ammoCount * (Config.specialCDRefund.Value / JhinStateManager.ammoMax) * Config.specialCD.Value);
 
             jhinManager.StopReload(true);
             jhinManager.Reload(true);
 
-            if (isAuthority)
-            {
-                var slideSM = Helpers.GetEntityStateMachine(gameObject, "Slide");
-                slideSM.SetNextStateToMain();
-            }
+            var slideSM = Helpers.GetEntityStateMachine(gameObject, "Slide");
+            slideSM.SetNextStateToMain();
 
-            if ( jhinManager.ultFX )
+            if (jhinManager.ultFX)
             {
                 var bpl = jhinManager.ultFX.GetComponent<BindPairLocator>();
                 foreach (var ultFXobj in bpl.allObjects)
@@ -106,7 +96,7 @@ namespace JhinMod.SkillStates
         {
             string skillSlotComp = skillSlot.ToLower();
 
-            if (isAuthority && skillLocator)
+            if (skillLocator)
             {
                 switch (skillSlotComp)
                 {
@@ -124,7 +114,7 @@ namespace JhinMod.SkillStates
 
         public void ClearOverrides()
         {
-            if (isAuthority && skillLocator)
+            if (skillLocator)
             {
                 skillLocator.primary.UnsetSkillOverride(this, jhinManager.specialPrimaryOverrideSkillDef, GenericSkill.SkillOverridePriority.Replacement);
                 skillLocator.primary.UnsetSkillOverride(this, jhinManager.primaryOverrideCritSkillDef, GenericSkill.SkillOverridePriority.Replacement);
@@ -137,7 +127,7 @@ namespace JhinMod.SkillStates
             return InterruptPriority.Any;
         }
 
-        public virtual void DoExitEffects()
+        public virtual void DoExitOutEffects()
         {
             base.PlayAnimation("UpperBody, Override", "CurtainCallEnd");
 
@@ -170,6 +160,17 @@ namespace JhinMod.SkillStates
             }
         }
 
+        public void DoOnExitEffects()
+        {
+            Helpers.StopSound("UltMusic", gameObject);
+
+            if (animatorComponent)
+            {
+                var layerIndex = animatorComponent.GetLayerIndex("UpperBody Ult, Override");
+                animatorComponent.SetLayerWeight(layerIndex, 0f);
+            }
+        }
+
         public override void FixedUpdate()
         {
             base.FixedUpdate();
@@ -180,13 +181,13 @@ namespace JhinMod.SkillStates
                 SetOverride(jhinManager.primaryOverrideCritSkillDef, "primary");
             }
 
-            if (fixedAge > (duration - exitDuration) && jhinManager.specialState != JhinStateManager.SpecialState.ExitEffectStarted)
+            if (fixedAge > (duration - exitDuration) && jhinManager.specialState != JhinStateManager.SpecialState.ExitOutStarted)
             {
-                DoExitEffects();
-                jhinManager.specialState = JhinStateManager.SpecialState.ExitEffectStarted;
+                DoExitOutEffects();
+                jhinManager.specialState = JhinStateManager.SpecialState.ExitOutStarted;
             }
 
-            if (isAuthority && fixedAge > duration)
+            if (isAuthority && fixedAge > duration )
             {
                 outer.SetNextStateToMain();
             }
