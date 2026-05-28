@@ -250,7 +250,6 @@ namespace JhinMod.Content.Components
 
         public void SetAmmo(int ammo)
         {
-            Debug.LogWarning("Set Ammo");
             ammoCount = ammo;
         }
 
@@ -278,7 +277,6 @@ namespace JhinMod.Content.Components
 
         public void Reload(bool full = false, int count = 1)
         {
-            Debug.LogWarning("Reload");
             int newAmmoCount;
             if (full)
                 newAmmoCount = ammoMax;
@@ -315,10 +313,5 @@ namespace JhinMod.Content.Components
             reloadStopwatch = 0f;
             interrupted = interrupt;
         }
-
-
-        public float debugLastFireTime = 0f;
-        public float debugLastFixedAge = 0f;
-        public float debugLastDuration = 0f;
     }
 }

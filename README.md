@@ -36,7 +36,7 @@ Since markdown doesn't support embedding youtube videos, the showcase can be fou
 * Item Display support up to Alloyed Collective[^itemDisplay]
 * Highly configurable, change most values of the mod to your liking!
 
-### Planned Features
+### Potential Future Features
 > Features I would like to add, should I have the motivation to continue working on this
 * More Custom VFX
 * Optional VO for ambient or key events, like Jhin's counting or whistling when idle
@@ -151,8 +151,8 @@ Dark Cosmic and Mythmaker are not possible with the default skin setup. If I get
 ## Known Issues
 > Bugs can be reported under Github Issues, or through my Discord: [https://discord.gg/RSs2kA7yRu](https://discord.gg/RSs2kA7yRu)
 * **[Multiplayer]** Last I checked, the mod had some major issues with multiplayer involving CROSSPLAY. I am unsure if this is currently the case though, I do not have the means to properly test it.
-* **[Multiplayer]** To non-local players (anybody viewing another player on Jhin), the fourth shot will occassionally fail, producing visual desync. This never happens to the local Jhin, and only results in a visual issue that eventually fixes itself. I'm not sure what causes this exactly yet, though I believe it might be a race condition or a floating point error
-* **[Multiplayer]** SFX/VFX Override applies to ALL Jhins. This is not intended but requires networking the dynamic SFX/VFX system, so it is not currently a priority
+* **[Multiplayer]** To non-local players (anybody viewiwng another player on Jhin), the fourth shot will occassionally fail, producing visual desync. This never happens to the local Jhin, and only results in a visual issue that eventually fixes itself. I'm not sure what causes this exactly yet, though I believe it might be a race condition or a floating point error
+* **[Multiplayer]** SFX/VFX Override applies to ALL Jhins. This is not intended but requires networking the dynamic SFX/VFX system or at the very least separating the local player from everyone else, so it is not currently a priority
 
 ## To Do
 > This section has been moved to the [github](https://github.com/SeroRonin/JhinRoR2) under 'ToDO.txt', please check there instead

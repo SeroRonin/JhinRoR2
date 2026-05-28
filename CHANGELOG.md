@@ -18,7 +18,7 @@ Still haven't looked into multiplayer issues but I just don't have the time for 
 * **[Bugfix]** Multiplayer: Deadly Flourish now plays VFX on other Jhins
 * **[Bugfix]** Multiplayer: Fixed an issue where other Jhins would get stuck in Curtain Call's idle animation
 * **[Bugfix]** Multiplayer: Fixed a possible issue with CustomEmotesApi that would cause clients to not animate properly
-> These changes include a non-substantial code refactor to multiple systems, to target existing edge cases. If any new issues arise, please let me know!
+> These changes include a substantial code refactor to multiple systems, to target existing edge cases. If any new issues arise, please let me know!
 
 CONFIG CHANGE: Delete your config to get new options and updated values!
 
