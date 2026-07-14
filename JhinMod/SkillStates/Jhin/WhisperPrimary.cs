@@ -340,9 +340,6 @@ namespace JhinMod.SkillStates
 
         public override void FixedUpdate()
         {
-            jhinManager.debugLastFireTime = this.fireTime;
-            jhinManager.debugLastFixedAge = this.fixedAge;
-            jhinManager.debugLastDuration = this.duration;
             if ( base.fixedAge >= this.fireTime)
             {
                 this.Fire();

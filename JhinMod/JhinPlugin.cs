@@ -37,7 +37,7 @@ namespace JhinMod
     {
         public const string MODUID = "com.seroronin.JhinMod";
         public const string MODNAME = "JhinMod";
-        public const string MODVERSION = "1.5.0";
+        public const string MODVERSION = "1.5.1";
 
         public const string DEVELOPER_PREFIX = "SERORONIN";
 
@@ -117,13 +117,6 @@ namespace JhinMod
             {
                 Content.CustomEmotesAPISupport.HookCustomEmoteAPI();
             }
-
-            //MP testings, disable when not testing on local machine
-            if ( Modules.Config.devLocalMultiplayerTesting.Value )
-            {
-                Modules.Config.devLMTWasEnabled = true;
-                On.RoR2.Networking.NetworkManagerSystemSteam.OnClientConnect += (s, u, t) => { };
-            }
         }
 
         private void UnHooks()
@@ -151,11 +144,6 @@ namespace JhinMod
             if ( CustomEmotesActive )
             {
                 Content.CustomEmotesAPISupport.UnhookCustomEmoteAPI();
-            }
-
-            if ( Modules.Config.devLMTWasEnabled )
-            {
-                On.RoR2.Networking.NetworkManagerSystemSteam.OnClientConnect -= (s, u, t) => { };
             }
         }
 
