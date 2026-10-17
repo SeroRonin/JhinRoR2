@@ -1,6 +1,16 @@
 # Delete your config files!
 Every time there is an update to configurable numbers, you need to delete your config files so that the game can generate a new one with the right default values and sliders. If there are no new config changes, you do not need to worry about this.
 
+## 1.5.2
+Hallowed Concepts introduced an overhaul to how item displays worked, causing the mod to throw an error and stop before fully implementing the survivor entry. This should be fixed with this update. Broken Covenant is planned, but at the moment I am having severe issues with Unity, so I need to postpone it.
+
+#### *General*
+* **[Bugfix]** Updated item displays to work post-Hallowed Concepts (DLC4)
+* **[Addition]** Added item displays for most Hallowed Concepts items
+
+## 1.5.1
+Forgot to remove local MP testing code AND left it enabled by default, which broke multiplayer in a variety of ways
+
 ## 1.5.0
 Was updating the mod for DLC3 but there were no issues aside from missing item displays, so I added some of those while fixing up DLC2 items and decided, why not just add the Arcana skin while I'm at it
 Still haven't looked into multiplayer issues but I just don't have the time for indepth testing at the moment.

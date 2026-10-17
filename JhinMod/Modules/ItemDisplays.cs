@@ -2,43 +2,42 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using RoR2BepInExPack.GameAssetPathsBetter;
+using UnityEngine.AddressableAssets;
+using UnityEngine.ResourceManagement.AsyncOperations;
+using BepInEx.Logging;
 
 namespace JhinMod.Modules
 {
     internal static class ItemDisplays
     {
         private static Dictionary<string, GameObject> itemDisplayPrefabs = new Dictionary<string, GameObject>();
-
+        private static Dictionary<string, AssetReferenceGameObject> itemDisplayPrefabAddresses = new Dictionary<string, AssetReferenceGameObject>();
         internal static void PopulateDisplays()
         {
-            PopulateFromBody("CommandoBody"); //commando is actually missing some displays
-            //PopulateFromBody("LunarExploderBody"); //solely for the perfected crown
+            PopulateFromBody(RoR2_Base_Commando.CommandoBody_prefab);
 
             PopulateCustomLightningArm();
-
-            //if you have any custom item displays to add here I would be very impressed
-
         }
 
-        private static void PopulateFromBody(string bodyName)
+        private static void PopulateFromBody(string bodyGUID)
         {
-            ItemDisplayRuleSet itemDisplayRuleSet = RoR2.LegacyResourcesAPI.Load<GameObject>("Prefabs/CharacterBodies/" + bodyName).GetComponent<ModelLocator>().modelTransform.GetComponent<CharacterModel>().itemDisplayRuleSet;
+            ItemDisplayRuleSet itemDisplayRuleSet = Addressables.LoadAssetAsync<GameObject>(new AssetReferenceGameObject(bodyGUID)).WaitForCompletion().GetComponent<ModelLocator>().modelTransform.GetComponent<CharacterModel>().itemDisplayRuleSet;
 
             ItemDisplayRuleSet.KeyAssetRuleGroup[] item = itemDisplayRuleSet.keyAssetRuleGroups;
 
             for (int i = 0; i < item.Length; i++)
             {
                 ItemDisplayRule[] rules = item[i].displayRuleGroup.rules;
-
+                string key = item[i].keyAsset.name;
                 for (int j = 0; j < rules.Length; j++)
                 {
-                    GameObject followerPrefab = rules[j].followerPrefab;
-                    if (followerPrefab)
+                    if (rules[j].ruleType == ItemDisplayRuleType.ParentedPrefab)
                     {
-                        string key = followerPrefab.name?.ToLowerInvariant();
-                        if (!itemDisplayPrefabs.ContainsKey(key))
+                        var GO = rules[j].followerPrefabAddress.IsValid() ? rules[j].followerPrefabAddress.OperationHandle.Result as GameObject : rules[j].followerPrefabAddress.LoadAssetAsync<GameObject>().WaitForCompletion();
+                        if (GO != null && !itemDisplayPrefabAddresses.ContainsKey(GO.name.ToLowerInvariant()) )
                         {
-                            itemDisplayPrefabs[key] = followerPrefab;
+                            itemDisplayPrefabAddresses[GO.name.ToLowerInvariant()] = rules[j].followerPrefabAddress;
                         }
                     }
                 }
@@ -47,14 +46,7 @@ namespace JhinMod.Modules
 
         private static void PopulateCustomLightningArm()
         {
-            #region IgnoreThisAndRunAway
-            //seriously you don't need this
-            //I see you're still here, well if you do need this here's what you do
-            //but again you don't need this
-            //capacitor is hardcoded to track your "UpperArmR", "LowerArmR", and "HandR" bones.
-            //this is for having the lightning on custom bones in your childlocator
-
-            GameObject display = R2API.PrefabAPI.InstantiateClone(itemDisplayPrefabs["displaylightningarmright"], "DisplayLightningCustom", false);
+            GameObject display = Addressables.LoadAssetAsync<GameObject>(new AssetReferenceGameObject(RoR2_Base_Lightning.DisplayLightningArmRight_prefab)).WaitForCompletion();
 
             LimbMatcher limbMatcher = display.GetComponent<LimbMatcher>();
 
@@ -63,7 +55,6 @@ namespace JhinMod.Modules
             limbMatcher.limbPairs[2].targetChildLimb = "HandR";
 
             itemDisplayPrefabs["displaylightningarmcustom"] = display;
-            #endregion
         }
 
         public static GameObject LoadDisplay(string name) {
@@ -78,6 +69,22 @@ namespace JhinMod.Modules
                 }
             }
             Log.Error("item display " + name + " returned null");
+            return null;
+        }
+
+        public static AssetReferenceGameObject LoadDisplayAddress(string name)
+        {
+
+            if ( itemDisplayPrefabAddresses.ContainsKey(name.ToLowerInvariant() ) )
+            {
+                if ( itemDisplayPrefabAddresses[name.ToLowerInvariant()] != null )
+                {
+
+                    AssetReferenceGameObject display = itemDisplayPrefabAddresses[name.ToLowerInvariant()];
+                    return display;
+                }
+            }
+            Log.Error("item display address" + name + " returned null");
             return null;
         }
     }

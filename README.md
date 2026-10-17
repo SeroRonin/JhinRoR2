@@ -44,7 +44,7 @@ Since markdown doesn't support embedding youtube videos, the showcase can be fou
 
 ---
 
-### Stats[^armorFootnote]
+### Stats
 |            | Health | Regen | Armor | Damage | Attack Speed |
 |:-----------|--------|-------|-------|--------|--------------|
 | **Base**   | 110 	  | 1.5	  | 0	  | 12	   | 0.625		  |
@@ -135,6 +135,8 @@ Additionally, it will refund a percentage of the cooldown for each shot remainin
 | Soul Fighter		| <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" />  | <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" />	| <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> |
 | Mythmaker		    | <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" />[^legendary] | <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> 	| <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> |
 | Arcana            | <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" /> 	| <img src="https://em-content.zobj.net/source/microsoft/74/heavy-check-mark_2714.png" width="15px" />  | <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> |
+| Broken Covenant   | <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> 	    | <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" />        | <img src="https://em-content.zobj.net/source/microsoft/74/cross-mark_274c.png" width="15px" /> |
+
 Dark Cosmic and Mythmaker are not possible with the default skin setup. If I get curious, I may look into a custom setup to allow unique animations on skins but at the moment that is too much effort.
 
 ---
@@ -173,7 +175,6 @@ Dark Cosmic and Mythmaker are not possible with the default skin setup. If I get
 
 > See the github page for footnotes that don't properly render here on Thunderstore
 
-
 [^skinFX]:
     There is also the option to override which set of SFX or VFX to use in the config. These do not require a restart.
 
@@ -185,3 +186,4 @@ Dark Cosmic and Mythmaker are not possible with the default skin setup. If I get
  
 [^legendary]:
     As far as I know, skins in RoR2 do not support custom animation overrides, so unfortunately Legendary skins are not possible without a duplicate survivor. It may be possible with some custom code, but at the moment there is nothing in the works.
+	

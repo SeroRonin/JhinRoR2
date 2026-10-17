@@ -1,18 +1,19 @@
 ﻿using BepInEx;
+using BepInEx.Logging;
+using JhinMod.Content.Components;
 using JhinMod.Content.UI;
+using JhinMod.Modules;
 using JhinMod.Modules.Survivors;
 using R2API;
 using R2API.Utils;
 using RoR2;
 using System;
-using System.Linq;
 using System.Collections.Generic;
+using System.Linq;
 using System.Security;
 using System.Security.Permissions;
 using UnityEngine;
 using UnityEngine.Networking;
-using JhinMod.Content.Components;
-using JhinMod.Modules;
 
 [module: UnverifiableCode]
 [assembly: SecurityPermission(SecurityAction.RequestMinimum, SkipVerification = true)]
@@ -25,19 +26,12 @@ namespace JhinMod
     [BepInDependency("com.weliveinasociety.CustomEmotesAPI", BepInDependency.DependencyFlags.SoftDependency)]
     [NetworkCompatibility(CompatibilityLevel.EveryoneMustHaveMod, VersionStrictness.EveryoneNeedSameModVersion)]
     [BepInPlugin(MODUID, MODNAME, MODVERSION)]
-    [R2APISubmoduleDependency(new string[]
-    {
-        "PrefabAPI",
-        "LanguageAPI",
-        "SoundAPI",
-        "UnlockableAPI"
-    })]
 
     public class JhinPlugin : BaseUnityPlugin
     {
         public const string MODUID = "com.seroronin.JhinMod";
         public const string MODNAME = "JhinMod";
-        public const string MODVERSION = "1.5.1";
+        public const string MODVERSION = "1.5.2";
 
         public const string DEVELOPER_PREFIX = "SERORONIN";
 

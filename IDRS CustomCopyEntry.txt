@@ -1,0 +1,4 @@
+							childName = {m:childName},
+							localPos = {m:localPos},
+							localAngles = {m:localAngles},
+							localScale = {m:localScale}
